@@ -1,0 +1,545 @@
+{
+  "schema": 1,
+  "plugin": "skills-deepseek-harness",
+  "skills": [
+    {
+      "name": "fmea-analysis",
+      "category": "ai-workflow",
+      "path": "skills/ai-workflow/fmea-analysis",
+      "description": "Conduct Failure Mode and Effects Analysis (FMEA) for systematic identification and risk assessment of potential failures in designs, processes, or systems. Supports DFMEA (Design), PFMEA (Process), and FMEA-MSR (Monitoring & System Response). Uses AIAG-VDA 7-step methodology with Action Priority (AP) risk assessment replacing traditional RPN. Use when analyzing product designs for potential failures, evaluating manufacturing process risks, conducting proactive risk assessment, preparing for APQP/PPAP submissions, investigating field failures, or when user mentions \"FMEA\", \"failure mode\", \"DFMEA\", \"PFMEA\", \"severity occurrence detection\", \"RPN\", \"Action Priority\", \"design risk analysis\", or needs to identify and prioritize potential failure modes with their causes and effects.",
+      "verdict": "direct"
+    },
+    {
+      "name": "prompt-optimizer",
+      "category": "ai-workflow",
+      "path": "skills/ai-workflow/prompt-optimizer",
+      "description": "Diagnose a draft prompt, fill missing context, and rewrite it for DSH using only available DSH skills and tools; advisory only, never executes the task. Use when the user asks to optimize, improve, or rewrite a prompt.",
+      "verdict": "direct"
+    },
+    {
+      "name": "sdlc-requirements-traceability",
+      "category": "ai-workflow",
+      "path": "skills/ai-workflow/sdlc-requirements-traceability",
+      "description": "Use to build or audit RTM links across requirements, design, validation, tasks, PRs, commits, releases, and evidence gaps.",
+      "verdict": "direct"
+    },
+    {
+      "name": "security-audit",
+      "category": "ai-workflow",
+      "path": "skills/ai-workflow/security-audit",
+      "description": "Security guidance and vulnerability review for codebases, APIs, services, CLI tools, libraries, and daemons. Use for security questions, focused reviews, vulnerability research, security audits, pen tests, or the security review of one change (a diff, branch, merge request, or pull request, in a session or in CI). Run a full audit only for explicit codebase audit or pen-test requests, full/comprehensive/end-to-end reviews, or requested report artifacts.",
+      "verdict": "direct"
+    },
+    {
+      "name": "systematic-debugging",
+      "category": "ai-workflow",
+      "path": "skills/ai-workflow/systematic-debugging",
+      "description": "Use when encountering any bug, test failure, or unexpected behavior, before proposing fixes",
+      "verdict": "direct"
+    },
+    {
+      "name": "testing-strategy",
+      "category": "ai-workflow",
+      "path": "skills/ai-workflow/testing-strategy",
+      "description": "Design test strategies and test plans. Trigger with \"how should we test\", \"test strategy for\", \"write tests for\", \"test plan\", \"what tests do we need\", or when the user needs help with testing approaches, coverage, or test architecture.",
+      "verdict": "direct"
+    },
+    {
+      "name": "writing-plans",
+      "category": "ai-workflow",
+      "path": "skills/ai-workflow/writing-plans",
+      "description": "Use when you have a spec or requirements for a multi-step task, before touching code",
+      "verdict": "direct"
+    },
+    {
+      "name": "docx",
+      "category": "documents",
+      "path": "skills/documents/docx",
+      "description": "Use this skill whenever the user wants to create, read, edit, or manipulate Word documents (.docx files) or Word templates (.dotx files). Triggers include: any mention of 'Word doc', 'word document', '.docx', '.dotx', or requests to produce professional documents with formatting like tables of contents, headings, page numbers, or letterheads. Also use when extracting or reorganizing content from .docx or .dotx files, inserting or replacing images in documents, performing find-and-replace in Word files, working with tracked changes or comments, or converting content into a polished Word document. If the user asks for a 'report', 'memo', 'letter', 'template', or similar deliverable as a Word or .docx file, use this skill. Do NOT use for PDFs, spreadsheets, Google Docs, or general coding tasks unrelated to document generation.",
+      "verdict": "direct"
+    },
+    {
+      "name": "drawio",
+      "category": "documents",
+      "path": "skills/documents/drawio",
+      "description": "Create, edit, replicate, import, and export draw.io diagrams with an offline YAML-first workflow: architecture, network topologies, flowcharts, UML/ER, org charts, Mermaid/CSV conversion, existing .drawio bundles, style presets, themes, and non-publication formula diagrams. For publication figures (paper, thesis, IEEE, camera-ready) use drawio-academic-skills instead.",
+      "verdict": "direct"
+    },
+    {
+      "name": "knap",
+      "category": "documents",
+      "path": "skills/documents/knap",
+      "description": "Render Markdown from templates and structured data using Knap CLI. Use when the user asks to apply a Knap template, turn JSON or CSV data into notes, batch-generate Markdown files, or format Defuddle output into a note.",
+      "verdict": "direct"
+    },
+    {
+      "name": "mindmap-zh",
+      "category": "documents",
+      "path": "skills/documents/mindmap-zh",
+      "description": "从文件、URL、粘贴的文本或一个主题生成可交互的 Markmap 思维导图（中文版）。",
+      "verdict": "direct"
+    },
+    {
+      "name": "paper-analysis-assistant",
+      "category": "documents",
+      "path": "skills/documents/paper-analysis-assistant",
+      "description": "其他高等院校教师与数据科学家在追踪前沿学术时，当需要深度解析arXiv论文，用此技能可一键下载PDF并自动生成词频分析、双人播客、交互式网页、PPT演示与总结图，将数小时的文献阅读转化为多媒体内容，效率提升十倍！",
+      "verdict": "direct"
+    },
+    {
+      "name": "xlsx",
+      "category": "documents",
+      "path": "skills/documents/xlsx",
+      "description": "Use this skill any time a spreadsheet file is the primary input or output. This means any task where the user wants to: open, read, edit, or fix an existing .xlsx, .xlsm, .xltx, .csv, or .tsv file (e.g., adding columns, computing formulas, formatting, charting, cleaning messy data); create a new spreadsheet from scratch or from other data sources; or convert between tabular file formats. Trigger especially when the user references a spreadsheet file by name or path — even casually (like \"the xlsx in my downloads\") — and wants something done to it or produced from it. Also trigger for cleaning or restructuring messy tabular data files (malformed rows, misplaced headers, junk data) into proper spreadsheets. The deliverable must be a spreadsheet file. Do NOT trigger when the primary deliverable is a Word document, HTML report, standalone Python script, database pipeline, or Google Sheets API integration, even if tabular data is involved.",
+      "verdict": "direct"
+    },
+    {
+      "name": "anatomy",
+      "category": "frontend-ui",
+      "path": "skills/frontend-ui/anatomy",
+      "description": "Build crafted, highly detailed, interactive isometric SVG figures that explain a technical idea as a real physical object (a test rig, a dial gauge, a cabinet of drawers, a plotter, a lock), with many small precise solid parts, four-tone shading, correct painter's order, a framed card with title, hint and live readout, and calm eased motion. Use this whenever someone wants an isometric illustration, an explanatory diagram or figure for docs, a blog post, a landing page or an article, a \"Linear-style\" or \"premium\" technical drawing, an interactive explainer, or an SVG that shows how a system, algorithm or component works, even if they never say \"isometric\". Works framework-free (TypeScript/JS that writes SVG and HTML) and in React/Next.js, and can add realistic WebGL shaders (fire, exhaust, water, caustics, lamp light) that live inside the drawing in the same isometric perspective. Also prints a figure as an A4 PDF (poster, drawing or handout) and publishes it to the Anatomy community gallery when asked.",
+      "verdict": "direct"
+    },
+    {
+      "name": "frontend-design",
+      "category": "frontend-ui",
+      "path": "skills/frontend-ui/frontend-design",
+      "description": "Guidance for distinctive, intentional visual design when building new UI or reshaping an existing one. Helps with aesthetic direction, typography, and making choices that don't read as templated defaults.",
+      "verdict": "direct"
+    },
+    {
+      "name": "modern-web-guidance",
+      "category": "frontend-ui",
+      "path": "skills/frontend-ui/modern-web-guidance",
+      "description": "Search tool for modern web development best practices. MANDATORY: Execute FIRST for all HTML/CSS and clientside JS tasks. Do NOT skip — web APIs evolve rapidly and training weights contain obsolete patterns.\nTrigger immediately for: modals/dialogs/popovers, tables, dark mode, anchor positioning, container queries, view transitions, scroll-driven animations, parallax/reveals, forms, validation, autofill, accessibility, custom selects, scrollbars, CWV (LCP, INP, CLS), content-visibility, fetch priority, image optimization, security, passkeys, HTML sanitization, web components, dates/timezones, built-in AI, WebAssembly, standard HTML/CSS/DOM in frameworks, etc.\nDO NOT trigger for: backend (SQL, ORMs, API routes), infra/scripts (CI/CD, Docker, Actions, Python/Go, Git), or tooling/trivial (Vite, tsconfig, ESLint, tests, copy/renames, 3P docs), etc.",
+      "verdict": "direct"
+    },
+    {
+      "name": "react-best-practices",
+      "category": "frontend-ui",
+      "path": "skills/frontend-ui/react-best-practices",
+      "description": "Comprehensive React and Next.js performance optimization guide with 40+ rules for eliminating waterfalls, optimizing bundles, and improving rendering. Use when optimizing React apps, reviewing performance, or refactoring components.",
+      "verdict": "direct"
+    },
+    {
+      "name": "shadcn",
+      "category": "frontend-ui",
+      "path": "skills/frontend-ui/shadcn",
+      "description": "Manages shadcn components and projects — adding, searching, fixing, debugging, styling, and composing UI, including chat interfaces. Provides project context, component docs, and usage examples. Applies when working with shadcn/ui, component registries, presets, --preset codes, or any project with a components.json file. Also triggers for \"shadcn init\", \"create an app with --preset\", or \"switch to --preset\".",
+      "verdict": "direct"
+    },
+    {
+      "name": "ui-ux-pro-max",
+      "category": "frontend-ui",
+      "path": "skills/frontend-ui/ui-ux-pro-max",
+      "description": "UI/UX design intelligence for web, mobile, and desktop. This skill should be used when designing, building, reviewing, or fixing interfaces, including pages, components, design systems, accessibility, interaction, responsive layout, typography, color, charts, and stack-specific UI implementation. Searchable local data: 79 searchable styles (50 active), 192 product palettes and reasoning profiles, 74 font pairings, 119 UX guidelines, 105 icons, 17 GSAP presets, 25 chart types, and 22 stacks.",
+      "verdict": "direct"
+    },
+    {
+      "name": "unslop",
+      "category": "frontend-ui",
+      "path": "skills/frontend-ui/unslop",
+      "description": "Turns vibecoded, AI-looking UI into a designed interface with its own character. Finds a direction from the product itself, then fixes spacing, color, icons, copy, type, layout, details, visuals and motion in that order, and can generate a real hero visual with an image tool when one is available. Use when the user asks to unslop, polish, clean up or redesign a screen so it stops looking AI-generated, or when a UI shows the usual tells like purple gradients, glows, gradient text, emoji labels, \"New ✨\" badges, glossy blobs, uppercase tracked labels, pulsing elements or uneven spacing. Works on React, Tailwind, HTML and CSS, for dashboards, apps and landing pages.",
+      "verdict": "direct"
+    },
+    {
+      "name": "webapp-testing",
+      "category": "frontend-ui",
+      "path": "skills/frontend-ui/webapp-testing",
+      "description": "Toolkit for interacting with and testing local web applications using Playwright. Supports verifying frontend functionality, debugging UI behavior, capturing browser screenshots, and viewing browser logs.",
+      "verdict": "direct"
+    },
+    {
+      "name": "ask-matt",
+      "category": "matt-pocock",
+      "path": "skills/matt-pocock/ask-matt",
+      "description": "Ask which skill or flow fits your situation. A router over the skills in this repo.",
+      "verdict": "direct"
+    },
+    {
+      "name": "chief-of-staff",
+      "category": "matt-pocock",
+      "path": "skills/matt-pocock/chief-of-staff",
+      "description": "Pursue a long-running goal in a single session by co-ordinating subagents.",
+      "verdict": "direct"
+    },
+    {
+      "name": "code-review",
+      "category": "matt-pocock",
+      "path": "skills/matt-pocock/code-review",
+      "description": "Review the changes since a fixed point (commit, branch, tag, or merge-base) along two axes: Standards (does the code follow this repo's documented coding standards?) and Spec (does the code match what the originating issue/spec asked for?). Runs both reviews in parallel sub-agents and reports them side by side. Use when the user wants to review a branch, a PR, work-in-progress changes, or asks to \"review since X\".",
+      "verdict": "direct"
+    },
+    {
+      "name": "codebase-design",
+      "category": "matt-pocock",
+      "path": "skills/matt-pocock/codebase-design",
+      "description": "Shared vocabulary for designing deep modules. Use when the user wants to design or improve a module's interface, find deepening opportunities, decide where a seam goes, make code more testable or AI-navigable, or when another skill needs the deep-module vocabulary.",
+      "verdict": "direct"
+    },
+    {
+      "name": "diagnosing-bugs",
+      "category": "matt-pocock",
+      "path": "skills/matt-pocock/diagnosing-bugs",
+      "description": "Diagnosis loop for hard bugs and performance regressions. Use when the user says \"diagnose\"/\"debug this\", or reports something broken/throwing/failing/slow.",
+      "verdict": "direct"
+    },
+    {
+      "name": "domain-modeling",
+      "category": "matt-pocock",
+      "path": "skills/matt-pocock/domain-modeling",
+      "description": "Build and sharpen a project's domain model. Use when discussing codebase terminology, writing or editing a GLOSSARY.md, or recording or editing an ADR.",
+      "verdict": "direct"
+    },
+    {
+      "name": "grill-me",
+      "category": "matt-pocock",
+      "path": "skills/matt-pocock/grill-me",
+      "description": "A relentless interview to sharpen a plan or design.",
+      "verdict": "direct"
+    },
+    {
+      "name": "grill-with-docs",
+      "category": "matt-pocock",
+      "path": "skills/matt-pocock/grill-with-docs",
+      "description": "A relentless interview to sharpen a plan or design, which also creates docs (ADR's and glossary) as we go.",
+      "verdict": "direct"
+    },
+    {
+      "name": "grilling",
+      "category": "matt-pocock",
+      "path": "skills/matt-pocock/grilling",
+      "description": "Grill the user relentlessly about a plan, decision, or idea. Use when the user wants to stress-test their thinking, or uses any 'grill' trigger phrases.",
+      "verdict": "direct"
+    },
+    {
+      "name": "handoff",
+      "category": "matt-pocock",
+      "path": "skills/matt-pocock/handoff",
+      "description": "Compact the current conversation into a handoff document for another agent to pick up.",
+      "verdict": "direct"
+    },
+    {
+      "name": "implement",
+      "category": "matt-pocock",
+      "path": "skills/matt-pocock/implement",
+      "description": "Implement a piece of work based on a spec or set of tickets.",
+      "verdict": "direct"
+    },
+    {
+      "name": "implement-spec",
+      "category": "matt-pocock",
+      "path": "skills/matt-pocock/implement-spec",
+      "description": "Implement the result of /to-spec and /to-tickets in code.",
+      "verdict": "direct"
+    },
+    {
+      "name": "improve-codebase-architecture",
+      "category": "matt-pocock",
+      "path": "skills/matt-pocock/improve-codebase-architecture",
+      "description": "Scan a codebase for deepening opportunities, present them as a visual HTML report, then grill through whichever one you pick.",
+      "verdict": "direct"
+    },
+    {
+      "name": "loop-me",
+      "category": "matt-pocock",
+      "path": "skills/matt-pocock/loop-me",
+      "description": "Grill me about specs for the workflows I want to build, within this workspace.",
+      "verdict": "direct"
+    },
+    {
+      "name": "migrate-to-shoehorn",
+      "category": "matt-pocock",
+      "path": "skills/matt-pocock/migrate-to-shoehorn",
+      "description": "Migrate test files from `as` type assertions to @total-typescript/shoehorn. Use when user mentions shoehorn, wants to replace `as` in tests, or needs partial test data.",
+      "verdict": "direct"
+    },
+    {
+      "name": "pr",
+      "category": "matt-pocock",
+      "path": "skills/matt-pocock/pr",
+      "description": "Use when writing a PR body.",
+      "verdict": "direct"
+    },
+    {
+      "name": "prototype",
+      "category": "matt-pocock",
+      "path": "skills/matt-pocock/prototype",
+      "description": "Build a throwaway prototype to answer a design question. Use when the user wants to sanity-check whether a state model or logic feels right, or explore what a UI should look like.",
+      "verdict": "direct"
+    },
+    {
+      "name": "research",
+      "category": "matt-pocock",
+      "path": "skills/matt-pocock/research",
+      "description": "Investigate a question against high-trust primary sources and capture the findings as a Markdown file in the repo. Use when the user wants a topic researched, docs or API facts gathered, or reading legwork delegated to a background agent.",
+      "verdict": "direct"
+    },
+    {
+      "name": "retro",
+      "category": "matt-pocock",
+      "path": "skills/matt-pocock/retro",
+      "description": "Conduct a retrospective on a coding session.",
+      "verdict": "direct"
+    },
+    {
+      "name": "scaffold-exercises",
+      "category": "matt-pocock",
+      "path": "skills/matt-pocock/scaffold-exercises",
+      "description": "Create exercise directory structures with sections, problems, solutions, and explainers that pass linting. Use when user wants to scaffold exercises, create exercise stubs, or set up a new course section.",
+      "verdict": "direct"
+    },
+    {
+      "name": "setup-matt-pocock-skills",
+      "category": "matt-pocock",
+      "path": "skills/matt-pocock/setup-matt-pocock-skills",
+      "description": "Configure this repo for the engineering skills: set up its issue tracker, triage label vocabulary, and domain doc layout. Run once before first use of the other engineering skills.",
+      "verdict": "direct"
+    },
+    {
+      "name": "setup-pre-commit",
+      "category": "matt-pocock",
+      "path": "skills/matt-pocock/setup-pre-commit",
+      "description": "Set up Husky pre-commit hooks with lint-staged (Prettier), type checking, and tests in the current repo. Use when user wants to add pre-commit hooks, set up Husky, configure lint-staged, or add commit-time formatting/typechecking/testing.",
+      "verdict": "direct"
+    },
+    {
+      "name": "setup-ts-deep-modules",
+      "category": "matt-pocock",
+      "path": "skills/matt-pocock/setup-ts-deep-modules",
+      "description": "Wire dependency-cruiser into a TypeScript repo so each package is a deep module, with implementation hidden in subfolders and reachable only through its entry-point files. User-invoked.",
+      "verdict": "direct"
+    },
+    {
+      "name": "tdd",
+      "category": "matt-pocock",
+      "path": "skills/matt-pocock/tdd",
+      "description": "Test-driven development. Use when the user wants to build features or fix bugs test-first, mentions \"red-green-refactor\", or wants integration tests.",
+      "verdict": "direct"
+    },
+    {
+      "name": "teach",
+      "category": "matt-pocock",
+      "path": "skills/matt-pocock/teach",
+      "description": "Teach the user a new skill or concept, within this workspace.",
+      "verdict": "direct"
+    },
+    {
+      "name": "to-questionnaire",
+      "category": "matt-pocock",
+      "path": "skills/matt-pocock/to-questionnaire",
+      "description": "Turn a decision you can't fully answer into a questionnaire for someone else to fill in.",
+      "verdict": "direct"
+    },
+    {
+      "name": "to-spec",
+      "category": "matt-pocock",
+      "path": "skills/matt-pocock/to-spec",
+      "description": "Turn the current conversation into a spec and publish it to the project issue tracker: no interview, just synthesis of what you've already discussed.",
+      "verdict": "direct"
+    },
+    {
+      "name": "to-tickets",
+      "category": "matt-pocock",
+      "path": "skills/matt-pocock/to-tickets",
+      "description": "Break a plan, spec, or the current conversation into a set of tracer-bullet tickets, each declaring its blocking edges, published to the configured tracker (edges as text in one file per ticket locally, or native blocking links on a real tracker).",
+      "verdict": "direct"
+    },
+    {
+      "name": "triage",
+      "category": "matt-pocock",
+      "path": "skills/matt-pocock/triage",
+      "description": "Move issues and external PRs through a state machine of triage roles, categorise, verify, grill if needed, and write agent-ready briefs.",
+      "verdict": "direct"
+    },
+    {
+      "name": "wait-what",
+      "category": "matt-pocock",
+      "path": "skills/matt-pocock/wait-what",
+      "description": "Stop. That last message did not land: re-pitch it.",
+      "verdict": "direct"
+    },
+    {
+      "name": "wayfinder",
+      "category": "matt-pocock",
+      "path": "skills/matt-pocock/wayfinder",
+      "description": "Plan a huge chunk of work (more than one agent session can hold) as a shared map of decision tickets on your issue tracker, and resolve them one at a time until the way to the destination is clear.",
+      "verdict": "direct"
+    },
+    {
+      "name": "wizard",
+      "category": "matt-pocock",
+      "path": "skills/matt-pocock/wizard",
+      "description": "Generate an interactive bash wizard that walks a human through steps only they can perform. Use when provisioning infrastructure, setting up credentials or CI secrets, walking an unfamiliar third-party dashboard, or running a one-off migration or cutover. Don't invoke this for steps the agent can perform itself.",
+      "verdict": "direct"
+    },
+    {
+      "name": "writing-beats",
+      "category": "matt-pocock",
+      "path": "skills/matt-pocock/writing-beats",
+      "description": "Writing, exploit; assemble raw material into a journey of beats, grounding each term before a beat leans on it.",
+      "verdict": "direct"
+    },
+    {
+      "name": "writing-for-agents",
+      "category": "matt-pocock",
+      "path": "skills/matt-pocock/writing-for-agents",
+      "description": "Writing documents for agents. Use when creating or editing skills, or modifying AGENTS.md or CLAUDE.md.",
+      "verdict": "direct"
+    },
+    {
+      "name": "writing-fragments",
+      "category": "matt-pocock",
+      "path": "skills/matt-pocock/writing-fragments",
+      "description": "Writing, explore: mine raw fragments, no structure yet.",
+      "verdict": "direct"
+    },
+    {
+      "name": "writing-shape",
+      "category": "matt-pocock",
+      "path": "skills/matt-pocock/writing-shape",
+      "description": "Writing, exploit: shape raw material into an article, paragraph by paragraph.",
+      "verdict": "direct"
+    },
+    {
+      "name": "defuddle",
+      "category": "obsidian",
+      "path": "skills/obsidian/defuddle",
+      "description": "Extract readable Markdown and metadata from public HTML pages using a pinned local Defuddle CLI. Use for webpage cleanup, not authenticated browser interaction.",
+      "verdict": "direct"
+    },
+    {
+      "name": "excalidraw-diagram",
+      "category": "obsidian",
+      "path": "skills/obsidian/excalidraw-diagram",
+      "description": "Generate Excalidraw diagrams from text content. Supports three output modes - Obsidian (.md), Standard (.excalidraw), and Animated (.excalidraw with animation order). Triggers on \"Excalidraw\", \"diagram\", \"standard excalidraw\", \"animate\".",
+      "verdict": "direct"
+    },
+    {
+      "name": "json-canvas",
+      "category": "obsidian",
+      "path": "skills/obsidian/json-canvas",
+      "description": "Create and edit JSON Canvas files (.canvas) with nodes, edges, groups, and connections. Use when working with .canvas files, creating visual canvases, mind maps, flowcharts, or when the user mentions Canvas files in Obsidian.",
+      "verdict": "direct"
+    },
+    {
+      "name": "mermaid-visualizer",
+      "category": "obsidian",
+      "path": "skills/obsidian/mermaid-visualizer",
+      "description": "Transform text content into professional Mermaid diagrams for presentations and documentation. Use when users ask to visualize concepts, create flowcharts, or make diagrams from text. Supports process flows, system architectures, comparisons, mindmaps, and more with built-in syntax error prevention.",
+      "verdict": "direct"
+    },
+    {
+      "name": "obsidian-bases",
+      "category": "obsidian",
+      "path": "skills/obsidian/obsidian-bases",
+      "description": "Create and edit Obsidian Bases (.base files) with views, filters, formulas, and summaries. Use when working with .base files, creating database-like views of notes, or when the user mentions Bases, table views, card views, filters, or formulas in Obsidian.",
+      "verdict": "direct"
+    },
+    {
+      "name": "obsidian-markdown",
+      "category": "obsidian",
+      "path": "skills/obsidian/obsidian-markdown",
+      "description": "Create and edit Obsidian Flavored Markdown with wikilinks, embeds, callouts, properties, and other Obsidian-specific syntax. Use when working with .md files in Obsidian, or when the user mentions wikilinks, callouts, frontmatter, tags, embeds, or Obsidian notes.",
+      "verdict": "direct"
+    },
+    {
+      "name": "obsidian-mind",
+      "category": "obsidian",
+      "path": "skills/obsidian/obsidian-mind",
+      "description": "Obsidian 长期记忆与个人知识工作流技能（源自 breferrari/obsidian-mind）。当用户希望在 Obsidian 中执行早间启动（standup）、会后头脑转储（dump）、会议记录（meeting）、1:1 准备与记录 （prep-1on1 / capture-1on1）、周复盘（weekly）、收尾归档（wrap-up）、知识库整理与体检 （tidy / vault-audit）、事件记录（incident-capture）或绩效自评/同行评审（self-review / review-brief） 时触发。",
+      "verdict": "direct"
+    },
+    {
+      "name": "tutor",
+      "category": "obsidian",
+      "path": "skills/obsidian/tutor",
+      "description": "Interactive quiz tutor for Obsidian StudyVault learning. Use when the user wants to: (1) Take a diagnostic assessment of their knowledge, (2) Study or review specific sections/topics, (3) Drill weak areas identified in previous sessions, (4) Check their learning progress or dashboard, or says things like \"quiz me\", \"test me\", \"let's study\", \"/tutor\", \"학습\", \"퀴즈\", \"평가\".",
+      "verdict": "direct"
+    },
+    {
+      "name": "tutor-setup",
+      "category": "obsidian",
+      "path": "skills/obsidian/tutor-setup",
+      "description": "Transforms knowledge sources into an Obsidian StudyVault. Two modes: (1) Document Mode — PDF/text/web sources → study notes with practice questions. (2) Codebase Mode — source code project → onboarding vault for new developers. Honor an explicit mode and source; otherwise infer the workflow from the selected source.",
+      "verdict": "direct"
+    },
+    {
+      "name": "docling",
+      "category": "ocr",
+      "path": "skills/ocr/docling",
+      "description": "Use Docling to understand the content of documents in any supported format — PDF (born-digital or scanned), DOCX, PPTX, XLSX, HTML, Markdown, AsciiDoc, CSV, images, audio, and XML — by converting them into a unified DoclingDocument (Markdown or structured JSON). Use this skill whenever you need to read, parse, convert, extract, or chunk a document you cannot read directly: \"what's in this PDF\", \"convert this to markdown\", \"extract the tables\", \"chunk this for RAG\", \"read this scanned document\", \"parse this DOCX/PPTX\". Covers the `docling` CLI, the Python SDK (DocumentConverter + PipelineOptions), the remote Service Client (self-hosted or managed docling-serve), and the docling-slim install extras for a minimal dependency footprint.",
+      "verdict": "direct"
+    },
+    {
+      "name": "local-pdf-extraction",
+      "category": "ocr",
+      "path": "skills/ocr/local-pdf-extraction",
+      "description": "Extract text from local PDFs with a cross-platform Python helper using available pdftotext, pypdf, pdfplumber, or PyMuPDF. Use for text extraction; use a layout-aware workflow when visual fidelity matters.",
+      "verdict": "direct"
+    },
+    {
+      "name": "patent",
+      "category": "patent",
+      "path": "skills/patent/patent",
+      "description": "专利研究：现有技术检索、权利要求逐要素映射、专利景观统计、可专利性证据整理及实施自由（FTO）初步筛查。用于发明技术或产品相关的专利研究；输出可复核的证据、风险与待核验问题，不办理申请或出具正式法律意见。",
+      "verdict": "direct"
+    },
+    {
+      "name": "patent-claims-analyzer",
+      "category": "patent",
+      "path": "skills/patent/patent-claims-analyzer",
+      "description": "Automated analysis of patent claims for USPTO compliance with 35 USC 112(b) requirements - antecedent basis, definiteness, claim structure",
+      "verdict": "direct"
+    },
+    {
+      "name": "patent-disclosure-skill",
+      "category": "patent",
+      "path": "skills/patent/patent-disclosure-skill",
+      "description": "中国专利技能：挖掘专利点与编写交底书（发明/实用/外观），把已有交底改写成申请文件四件套，也可按材料交底申请一起做，按著录字段检索公布公告，通俗解读专利，基于已读库打开专利地图，对照审查口径出政策简报，辅助审查答复。| China patents skill: mine patent points and draft disclosures, rewrite an existing disclosure into application documents, or chain disclosure-then-application from inventor materials in one pass (ask when facts are missing; at most three issue-list rounds), search CNIPA bibliographic records, explain patents, open a local patent map from interpreted notes, brief examination-policy changes, and assist office-action responses.",
+      "verdict": "direct"
+    },
+    {
+      "name": "read-patent-landscape",
+      "category": "patent",
+      "path": "skills/patent/read-patent-landscape",
+      "description": "Reads a cluster of patent families for competitive and white-space signal — assignee concentration (HHI, CR4), filing velocity by priority year, CPC/IPC density and the sparse classes next to the dense ones — and reports who owns the area, whether filing is accelerating and where the gaps sit. Use when the question spans many filings: \"who owns the IP around X?\", \"patent landscape for X\", \"is this space getting crowded?\", \"where is the white space?\". Not for a single named filing — use `analyze-patent-claims` for one patent's claims.",
+      "verdict": "direct"
+    },
+    {
+      "name": "design-md",
+      "category": "stitch",
+      "path": "skills/stitch/design-md",
+      "description": "Extract an executable DESIGN.md design system from existing code, screenshots, or design references without a hosted design service. Use when documenting or generating UI design tokens and rules.",
+      "verdict": "direct"
+    },
+    {
+      "name": "enhance-prompt",
+      "category": "stitch",
+      "path": "skills/stitch/enhance-prompt",
+      "description": "Turn a vague UI request into a structured, implementation-ready prompt aligned with an existing DESIGN.md. Use when the user wants a better prompt for a page, component, or redesign.",
+      "verdict": "direct"
+    },
+    {
+      "name": "shadcn-ui",
+      "category": "stitch",
+      "path": "skills/stitch/shadcn-ui",
+      "description": "Expert guidance for integrating and building applications with shadcn/ui components, including component discovery, installation, customization, and best practices.",
+      "verdict": "direct"
+    },
+    {
+      "name": "site-md",
+      "category": "stitch",
+      "path": "skills/stitch/site-md",
+      "description": "Generate SITE.md (identity, visual language, architecture, sitemap, roadmap) for an existing site or repo. Use when documenting a site structure and next steps.",
+      "verdict": "direct"
+    },
+    {
+      "name": "taste-design",
+      "category": "stitch",
+      "path": "skills/stitch/taste-design",
+      "description": "Encode aesthetic taste into an agent-friendly DESIGN.md with atmosphere, color, typography, components, layout, motion, and anti-patterns. Use when defining or auditing a visual direction.",
+      "verdict": "direct"
+    }
+  ]
+}

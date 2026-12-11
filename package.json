@@ -1,0 +1,51 @@
+{
+  "name": "skills-deepseek-harness",
+  "version": "0.1.0",
+  "private": false,
+  "description": "77 DSH-loadable skills migrated from LITMIC188/skills (48 direct, 29 adapted).",
+  "type": "module",
+  "main": "index.js",
+  "exports": {
+    ".": "./index.js",
+    "./catalog/skills.json": "./catalog/skills.json",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "index.js",
+    "cordis.patch.yml",
+    "catalog/",
+    "skills/",
+    "assets/",
+    "docs/",
+    "README.md",
+    "README.zh.md",
+    "LICENSE",
+    "THIRD_PARTY_NOTICES.md"
+  ],
+  "icon": "./assets/icon.svg",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/LITMIC188/skills-deepseek-harness.git"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "keywords": [
+    "dsh",
+    "deepseek-harness",
+    "skills",
+    "agent-skills"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  },
+  "scripts": {
+    "build": "node scripts/build-catalog.mjs",
+    "validate": "node scripts/validate.mjs",
+    "test": "node scripts/mock-provider.mjs",
+    "check": "node scripts/build-catalog.mjs --check && node scripts/validate.mjs && node scripts/mock-provider.mjs"
+  }
+}

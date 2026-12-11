@@ -1,0 +1,5 @@
+# Register this package's skill provider in a DSH profile.
+# The package name is also the Cordis plugin name; index.js exports `apply`/`name`.
+- insert:
+    - id: skills-deepseek-harness
+      name: skills-deepseek-harness
