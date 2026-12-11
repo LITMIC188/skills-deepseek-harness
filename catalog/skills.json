@@ -10,11 +10,18 @@
       "verdict": "direct"
     },
     {
+      "name": "matt-prompt-router",
+      "category": "ai-workflow",
+      "path": "skills/ai-workflow/matt-prompt-router",
+      "description": "当用户提出开发需求、排查卡点、询问下一步该做什么，或输入模糊任务时触发。负责把任务路由到当前插件中对应的 Matt skill，并在加载执行前补齐必要信息。",
+      "verdict": "adapted"
+    },
+    {
       "name": "sdlc-requirements-traceability",
       "category": "ai-workflow",
       "path": "skills/ai-workflow/sdlc-requirements-traceability",
       "description": "Use to build or audit RTM links across requirements, design, validation, tasks, PRs, commits, releases, and evidence gaps.",
-      "verdict": "direct"
+      "verdict": "adapted"
     },
     {
       "name": "security-audit",
@@ -49,35 +56,35 @@
       "category": "documents",
       "path": "skills/documents/docx",
       "description": "Use this skill whenever the user wants to create, read, edit, or manipulate Word documents (.docx files) or Word templates (.dotx files). Triggers include: any mention of 'Word doc', 'word document', '.docx', '.dotx', or requests to produce professional documents with formatting like tables of contents, headings, page numbers, or letterheads. Also use when extracting or reorganizing content from .docx or .dotx files, inserting or replacing images in documents, performing find-and-replace in Word files, working with tracked changes or comments, or converting content into a polished Word document. If the user asks for a 'report', 'memo', 'letter', 'template', or similar deliverable as a Word or .docx file, use this skill. Do NOT use for PDFs, spreadsheets, Google Docs, or general coding tasks unrelated to document generation.",
-      "verdict": "direct"
+      "verdict": "adapted"
     },
     {
       "name": "knap",
       "category": "documents",
       "path": "skills/documents/knap",
       "description": "Render Markdown from templates and structured data using Knap CLI. Use when the user asks to apply a Knap template, turn JSON or CSV data into notes, batch-generate Markdown files, or format Defuddle output into a note.",
-      "verdict": "direct"
+      "verdict": "adapted"
     },
     {
       "name": "mindmap-zh",
       "category": "documents",
       "path": "skills/documents/mindmap-zh",
       "description": "从文件、URL、粘贴的文本或一个主题生成可交互的 Markmap 思维导图（中文版）。",
-      "verdict": "direct"
+      "verdict": "adapted"
     },
     {
       "name": "paper-analysis-assistant",
       "category": "documents",
       "path": "skills/documents/paper-analysis-assistant",
       "description": "其他高等院校教师与数据科学家在追踪前沿学术时，当需要深度解析arXiv论文，用此技能可一键下载PDF并自动生成词频分析、双人播客、交互式网页、PPT演示与总结图，将数小时的文献阅读转化为多媒体内容，效率提升十倍！",
-      "verdict": "direct"
+      "verdict": "adapted"
     },
     {
       "name": "xlsx",
       "category": "documents",
       "path": "skills/documents/xlsx",
       "description": "Use this skill any time a spreadsheet file is the primary input or output. This means any task where the user wants to: open, read, edit, or fix an existing .xlsx, .xlsm, .xltx, .csv, or .tsv file (e.g., adding columns, computing formulas, formatting, charting, cleaning messy data); create a new spreadsheet from scratch or from other data sources; or convert between tabular file formats. Trigger especially when the user references a spreadsheet file by name or path — even casually (like \"the xlsx in my downloads\") — and wants something done to it or produced from it. Also trigger for cleaning or restructuring messy tabular data files (malformed rows, misplaced headers, junk data) into proper spreadsheets. The deliverable must be a spreadsheet file. Do NOT trigger when the primary deliverable is a Word document, HTML report, standalone Python script, database pipeline, or Google Sheets API integration, even if tabular data is involved.",
-      "verdict": "direct"
+      "verdict": "adapted"
     },
     {
       "name": "anatomy",
@@ -98,7 +105,7 @@
       "category": "frontend-ui",
       "path": "skills/frontend-ui/modern-web-guidance",
       "description": "Search tool for modern web development best practices. MANDATORY: Execute FIRST for all HTML/CSS and clientside JS tasks. Do NOT skip — web APIs evolve rapidly and training weights contain obsolete patterns.\nTrigger immediately for: modals/dialogs/popovers, tables, dark mode, anchor positioning, container queries, view transitions, scroll-driven animations, parallax/reveals, forms, validation, autofill, accessibility, custom selects, scrollbars, CWV (LCP, INP, CLS), content-visibility, fetch priority, image optimization, security, passkeys, HTML sanitization, web components, dates/timezones, built-in AI, WebAssembly, standard HTML/CSS/DOM in frameworks, etc.\nDO NOT trigger for: backend (SQL, ORMs, API routes), infra/scripts (CI/CD, Docker, Actions, Python/Go, Git), or tooling/trivial (Vite, tsconfig, ESLint, tests, copy/renames, 3P docs), etc.",
-      "verdict": "direct"
+      "verdict": "adapted"
     },
     {
       "name": "react-best-practices",
@@ -119,21 +126,21 @@
       "category": "frontend-ui",
       "path": "skills/frontend-ui/unslop",
       "description": "Turns vibecoded, AI-looking UI into a designed interface with its own character. Finds a direction from the product itself, then fixes spacing, color, icons, copy, type, layout, details, visuals and motion in that order, and can generate a real hero visual with an image tool when one is available. Use when the user asks to unslop, polish, clean up or redesign a screen so it stops looking AI-generated, or when a UI shows the usual tells like purple gradients, glows, gradient text, emoji labels, \"New ✨\" badges, glossy blobs, uppercase tracked labels, pulsing elements or uneven spacing. Works on React, Tailwind, HTML and CSS, for dashboards, apps and landing pages.",
-      "verdict": "direct"
+      "verdict": "adapted"
     },
     {
       "name": "ask-matt",
       "category": "matt-pocock",
       "path": "skills/matt-pocock/ask-matt",
       "description": "Ask which skill or flow fits your situation. A router over the skills in this repo.",
-      "verdict": "direct"
+      "verdict": "adapted"
     },
     {
       "name": "chief-of-staff",
       "category": "matt-pocock",
       "path": "skills/matt-pocock/chief-of-staff",
       "description": "Pursue a long-running goal in a single session by co-ordinating subagents.",
-      "verdict": "direct"
+      "verdict": "adapted"
     },
     {
       "name": "code-review",
@@ -266,21 +273,21 @@
       "category": "matt-pocock",
       "path": "skills/matt-pocock/setup-matt-pocock-skills",
       "description": "Configure this repo for the engineering skills: set up its issue tracker, triage label vocabulary, and domain doc layout. Run once before first use of the other engineering skills.",
-      "verdict": "direct"
+      "verdict": "adapted"
     },
     {
       "name": "setup-pre-commit",
       "category": "matt-pocock",
       "path": "skills/matt-pocock/setup-pre-commit",
       "description": "Set up Husky pre-commit hooks with lint-staged (Prettier), type checking, and tests in the current repo. Use when user wants to add pre-commit hooks, set up Husky, configure lint-staged, or add commit-time formatting/typechecking/testing.",
-      "verdict": "direct"
+      "verdict": "adapted"
     },
     {
       "name": "setup-ts-deep-modules",
       "category": "matt-pocock",
       "path": "skills/matt-pocock/setup-ts-deep-modules",
       "description": "Wire dependency-cruiser into a TypeScript repo so each package is a deep module, with implementation hidden in subfolders and reachable only through its entry-point files. User-invoked.",
-      "verdict": "direct"
+      "verdict": "adapted"
     },
     {
       "name": "tdd",
@@ -441,7 +448,7 @@
       "category": "obsidian",
       "path": "skills/obsidian/defuddle",
       "description": "Extract readable Markdown and metadata from public HTML pages using a pinned local Defuddle CLI. Use for webpage cleanup, not authenticated browser interaction.",
-      "verdict": "direct"
+      "verdict": "adapted"
     },
     {
       "name": "excalidraw-diagram",
@@ -472,6 +479,13 @@
       "verdict": "direct"
     },
     {
+      "name": "obsidian-cli",
+      "category": "obsidian",
+      "path": "skills/obsidian/obsidian-cli",
+      "description": "Interact with Obsidian vaults using the Obsidian CLI to read, create, search, and manage notes, tasks, properties, and more. Also supports plugin and theme development with commands to reload plugins, run JavaScript, capture errors, take screenshots, and inspect the DOM. Use when the user asks to interact with their Obsidian vault, manage notes, search vault content, perform vault operations from the command line, or develop and debug Obsidian plugins and themes.",
+      "verdict": "direct"
+    },
+    {
       "name": "obsidian-markdown",
       "category": "obsidian",
       "path": "skills/obsidian/obsidian-markdown",
@@ -483,7 +497,14 @@
       "category": "obsidian",
       "path": "skills/obsidian/obsidian-mind",
       "description": "Obsidian 长期记忆与个人知识工作流技能（源自 breferrari/obsidian-mind）。当用户希望在 Obsidian 中执行早间启动（standup）、会后头脑转储（dump）、会议记录（meeting）、1:1 准备与记录 （prep-1on1 / capture-1on1）、周复盘（weekly）、收尾归档（wrap-up）、知识库整理与体检 （tidy / vault-audit）、事件记录（incident-capture）或绩效自评/同行评审（self-review / review-brief） 时触发。",
-      "verdict": "direct"
+      "verdict": "adapted"
+    },
+    {
+      "name": "qmd",
+      "category": "obsidian",
+      "path": "skills/obsidian/qmd",
+      "description": "Search the vault using QMD semantic search. Use PROACTIVELY before reading files. Preference order: (1) MCP tools — mcp__qmd__query, mcp__qmd__get, mcp__qmd__multi_get, mcp__qmd__status — if they appear in your tool menu, use them first; (2) CLI `qmd --index <name> ...` as fallback; (3) Grep/Glob only when QMD is not installed. Trigger proactively for past decisions, incidents, people, meetings, architecture, patterns, or any vault content — and after creating/editing notes to check for duplicates and related content.",
+      "verdict": "adapted"
     },
     {
       "name": "tutor",
@@ -497,21 +518,21 @@
       "category": "obsidian",
       "path": "skills/obsidian/tutor-setup",
       "description": "Transforms knowledge sources into an Obsidian StudyVault. Two modes: (1) Document Mode — PDF/text/web sources → study notes with practice questions. (2) Codebase Mode — source code project → onboarding vault for new developers. Honor an explicit mode and source; otherwise infer the workflow from the selected source.",
-      "verdict": "direct"
+      "verdict": "adapted"
     },
     {
       "name": "docling",
       "category": "ocr",
       "path": "skills/ocr/docling",
       "description": "Use Docling to understand the content of documents in any supported format — PDF (born-digital or scanned), DOCX, PPTX, XLSX, HTML, Markdown, AsciiDoc, CSV, images, audio, and XML — by converting them into a unified DoclingDocument (Markdown or structured JSON). Use this skill whenever you need to read, parse, convert, extract, or chunk a document you cannot read directly: \"what's in this PDF\", \"convert this to markdown\", \"extract the tables\", \"chunk this for RAG\", \"read this scanned document\", \"parse this DOCX/PPTX\". Covers the `docling` CLI, the Python SDK (DocumentConverter + PipelineOptions), the remote Service Client (self-hosted or managed docling-serve), and the docling-slim install extras for a minimal dependency footprint.",
-      "verdict": "direct"
+      "verdict": "adapted"
     },
     {
       "name": "local-pdf-extraction",
       "category": "ocr",
       "path": "skills/ocr/local-pdf-extraction",
       "description": "Extract text from local PDFs with a cross-platform Python helper using available pdftotext, pypdf, pdfplumber, or PyMuPDF. Use for text extraction; use a layout-aware workflow when visual fidelity matters.",
-      "verdict": "direct"
+      "verdict": "adapted"
     },
     {
       "name": "patent",
@@ -525,14 +546,14 @@
       "category": "patent",
       "path": "skills/patent/patent-claims-analyzer",
       "description": "Automated analysis of patent claims for USPTO compliance with 35 USC 112(b) requirements - antecedent basis, definiteness, claim structure",
-      "verdict": "direct"
+      "verdict": "adapted"
     },
     {
       "name": "patent-disclosure-skill",
       "category": "patent",
       "path": "skills/patent/patent-disclosure-skill",
       "description": "中国专利技能：挖掘专利点与编写交底书（发明/实用/外观），把已有交底改写成申请文件四件套，也可按材料交底申请一起做，按著录字段检索公布公告，通俗解读专利，基于已读库打开专利地图，对照审查口径出政策简报，辅助审查答复。| China patents skill: mine patent points and draft disclosures, rewrite an existing disclosure into application documents, or chain disclosure-then-application from inventor materials in one pass (ask when facts are missing; at most three issue-list rounds), search CNIPA bibliographic records, explain patents, open a local patent map from interpreted notes, brief examination-policy changes, and assist office-action responses.",
-      "verdict": "direct"
+      "verdict": "adapted"
     },
     {
       "name": "read-patent-landscape",
@@ -542,39 +563,116 @@
       "verdict": "direct"
     },
     {
+      "name": "code-to-design",
+      "category": "stitch",
+      "path": "skills/stitch/code-to-design",
+      "description": "Convert frontend code (Vite, React, Angular, Vue, etc.) to a Stitch Design by chaining static HTML extraction, design system extraction, and file upload. **ALWAYS** use this skill when the user's intent is to move existing web apps or React/Angular/Vue components into Stitch (e.g., requests to \"save\", \"migrate\", or \"upload\"). You must use this skill even for simple \"save\" operations, as it is the only way to ensure the design system is extracted and assets are properly linked.",
+      "verdict": "adapted"
+    },
+    {
       "name": "design-md",
       "category": "stitch",
       "path": "skills/stitch/design-md",
       "description": "Extract an executable DESIGN.md design system from existing code, screenshots, or design references without a hosted design service. Use when documenting or generating UI design tokens and rules.",
-      "verdict": "direct"
+      "verdict": "adapted"
     },
     {
       "name": "enhance-prompt",
       "category": "stitch",
       "path": "skills/stitch/enhance-prompt",
       "description": "Turn a vague UI request into a structured, implementation-ready prompt aligned with an existing DESIGN.md. Use when the user wants a better prompt for a page, component, or redesign.",
-      "verdict": "direct"
+      "verdict": "adapted"
+    },
+    {
+      "name": "extract-design-md",
+      "category": "stitch",
+      "path": "skills/stitch/extract-design-md",
+      "description": "Extract a comprehensive design system (DESIGN.md) directly from frontend source code — React, Vue, Svelte, Angular, plain HTML/CSS, or any web framework. Analyzes component files, stylesheets, Tailwind configs, theme definitions, and design tokens to produce a rich, Stitch-compatible design system document. Use this skill whenever the user wants to reverse-engineer a design system from an existing codebase, audit the visual language of a project, extract design tokens from source files, or understand the styling patterns in a frontend repo — even if they just say \"what does this app look like?\" or \"pull out the design from this code.\" Also use this skill when the user only has a live website URL — a client site, a reference site, or a product whose code isn't available — and wants its design system extracted as a DESIGN.md, even if they just give the URL and say \"pull the design from this site.\"",
+      "verdict": "adapted"
+    },
+    {
+      "name": "extract-static-html",
+      "category": "stitch",
+      "path": "skills/stitch/extract-static-html",
+      "description": "Extract self-contained static HTML from a built web application or React components by inlining CSS and images. Use this skill whenever you need to capture a specific UI state, share a static version of a page, or prepare assets for Stitch upload, even if the user just asks to 'save the HTML' or 'mock the view'.",
+      "verdict": "adapted"
+    },
+    {
+      "name": "generate-design",
+      "category": "stitch",
+      "path": "skills/stitch/generate-design",
+      "description": "Generate new screens from text prompts or images, edit existing screens with prompts and design system tokens, and generate design variants using Stitch MCP. Includes prompt enhancement pipeline, design mappings, professional UI/UX terminology, design tokens and theme system capabilities.",
+      "verdict": "adapted"
+    },
+    {
+      "name": "manage-design-system",
+      "category": "stitch",
+      "path": "skills/stitch/manage-design-system",
+      "description": "Manage design systems in Stitch using MCP tools. Includes retrieval of assets, creating/updating design systems in Stitch, and applying them to screens.",
+      "verdict": "adapted"
+    },
+    {
+      "name": "react-components",
+      "category": "stitch",
+      "path": "skills/stitch/react-components",
+      "description": "Converts Stitch designs into modular Vite and React components, or syncs/updates existing React components to align with the latest Stitch designs, using system-level networking and AST-based validation.",
+      "verdict": "adapted"
+    },
+    {
+      "name": "react-native",
+      "category": "stitch",
+      "path": "skills/stitch/react-native",
+      "description": "Convert Stitch HTML designs to React Native components, or syncs/updates existing native components to align with the latest Stitch designs, using StyleSheet.",
+      "verdict": "adapted"
+    },
+    {
+      "name": "react-vite-dashboard",
+      "category": "stitch",
+      "path": "skills/stitch/react-vite-dashboard",
+      "description": "Convert Stitch designs into production React + Vite dashboards with TanStack Query, accessible tokens from DESIGN.md, and Web3-ready patterns (ethers/viem).",
+      "verdict": "adapted"
+    },
+    {
+      "name": "remotion",
+      "category": "stitch",
+      "path": "skills/stitch/remotion",
+      "description": "Generate walkthrough videos from Stitch projects using Remotion with smooth transitions, zooming, and text overlays",
+      "verdict": "adapted"
     },
     {
       "name": "shadcn-ui",
       "category": "stitch",
       "path": "skills/stitch/shadcn-ui",
       "description": "Expert guidance for integrating and building applications with shadcn/ui components, including component discovery, installation, customization, and best practices.",
-      "verdict": "direct"
+      "verdict": "adapted"
     },
     {
       "name": "site-md",
       "category": "stitch",
       "path": "skills/stitch/site-md",
       "description": "Generate SITE.md (identity, visual language, architecture, sitemap, roadmap) for an existing site or repo. Use when documenting a site structure and next steps.",
-      "verdict": "direct"
+      "verdict": "adapted"
+    },
+    {
+      "name": "stitch-loop",
+      "category": "stitch",
+      "path": "skills/stitch/stitch-loop",
+      "description": "Teaches agents to iteratively build websites using Stitch with an autonomous baton-passing loop pattern",
+      "verdict": "adapted"
     },
     {
       "name": "taste-design",
       "category": "stitch",
       "path": "skills/stitch/taste-design",
       "description": "Encode aesthetic taste into an agent-friendly DESIGN.md with atmosphere, color, typography, components, layout, motion, and anti-patterns. Use when defining or auditing a visual direction.",
-      "verdict": "direct"
+      "verdict": "adapted"
+    },
+    {
+      "name": "upload-to-stitch",
+      "category": "stitch",
+      "path": "skills/stitch/upload-to-stitch",
+      "description": "Upload local assets (images, mockups, extracted HTML, design markdown) to a Stitch project. ALWAYS use this skill when you need to upload visual assets, HTML pages, or design docs to Stitch, particularly when direct MCP tool calls fail or truncate due to base64 token limits.",
+      "verdict": "adapted"
     }
   ]
 }

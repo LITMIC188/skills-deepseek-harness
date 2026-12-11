@@ -3,7 +3,7 @@
 ## 1. 为什么做成 bundle
 
 DSH 通过 profile 的 `cordis.patch.yml` 加载插件。bundle 可以在运行时向 `ctx.skills`
-注册 provider，使 82 个技能作为同一个版本化单元安装/卸载，技能路径在包内保持稳定。
+注册 provider，使 96 个技能作为同一个版本化单元安装/卸载，技能路径在包内保持稳定。
 这对应源仓库 `plugins.json` 的组织方式，同时符合 DSH 的加载器契约。
 
 ## 2. 加载链路
@@ -31,15 +31,21 @@ DSH 通过 profile 的 `cordis.patch.yml` 加载插件。bundle 可以在运行�
 
 ## 4. 适配策略
 
-- **直接可用（57）**：正文不动，只归一化 frontmatter。
-- **需适配（25）**：顶部加 DSH 适配说明，替换 Claude 工具名，写明依赖与降级；其中 14 个
-  按 DSH 能力重写，上游正文保留在 `references/upstream-SKILL.md`。
-- **不可使用（19）**：不复制。原因：Stitch MCP（11）、MinerU 服务（2）、
-  Claude 专属路由（2）、obsidian-cli/qmd（2）、腾讯云生产运维（1）、
-  ZSpace macOS 桌面客户端（1）。另有 1 个可用技能（zspace-nas-agent-toolkit）
-  因 DSH 已预置同版本而不重复打包。
-- **按要求移除（4）**：`prompt-optimizer`、`drawio`、`shadcn`、`webapp-testing`
-  已按维护者要求从插件包移除。
+- **直接可用（58）**：正文不动，只归一化 frontmatter。`obsidian-cli` 归为直接可用，
+  因为 Obsidian CLI 原样可跑；它仍保留一份上游正文供对照。
+- **需适配（38）**：顶部加 DSH 适配说明，替换 Claude 工具名，写明依赖与降级；其中
+  27 个按 DSH 能力重写，上游正文保留在 `references/upstream-SKILL.md`，完整名单见
+  `docs/MAPPING.md`。
+- **不可使用（3）**：不复制。`tencent-cloud-server-ops` 需要生产凭据，
+  `zspace-nas` 需要 macOS ZSpace 桌面客户端，`mineru-document-explorer` 需要
+  MinerU 托管服务。另有 1 个可用技能（`zspace-nas-agent-toolkit`）因 DSH 已预置
+  同版本而不重复打包。
+- **按要求移除（6）**：`prompt-optimizer`、`drawio`、`shadcn`、`webapp-testing`、
+  `task-relay-planner`、`mineru` 已按维护者要求从插件包移除，映射表保留为「已移除」。
+- **本轮新增 Stitch（11）**：11 个 Stitch MCP 技能以「已适配」载入；需要用户配置
+  好 Stitch MCP，找不到工具时停止并提示，不伪造设计稿或上传结果。
+- **本轮新增 Obsidian（2）**：`obsidian-cli` 直接可用（已实测本机 CLI）；`qmd` 需适配，
+  因为 DSH 没有会话钩子，索引名也可能要从用户 vault 推导。
 
 ## 5. 依赖矩阵（适配技能）
 
@@ -55,6 +61,9 @@ DSH 通过 profile 的 `cordis.patch.yml` 加载插件。bundle 可以在运行�
 | defuddle | Node/npx | `web_fetch` |
 | docling | docling CLI/uvx + 模型下载 | local-pdf-extraction |
 | local-pdf-extraction | pdftotext/PyMuPDF | DSH PDF/office 读取 |
+| obsidian-cli | Obsidian 正在运行 + `obsidian` CLI | 报告缺少 CLI |
+| qmd | `qmd` CLI 1.x 或 qmd MCP | CLI + 手动 `update`；grep/read |
+| 11 个 Stitch 技能 | Stitch MCP（V1 或 V2） | 停止并请用户配置 |
 
 ## 6. 安全与副作用
 
@@ -66,7 +75,7 @@ DSH 通过 profile 的 `cordis.patch.yml` 加载插件。bundle 可以在运行�
 ## 7. 校验
 
 `npm run check` = catalog 一致性 + 结构校验 + provider 契约测试。
-`node scripts/mock-provider.mjs` 用假的 `ctx.skills` 对全部 82 个技能跑 `list`/`get`。
+`node scripts/mock-provider.mjs` 用假的 `ctx.skills` 对全部 96 个技能跑 `list`/`get`。
 真实安装可用临时 `DSH_HOME` 做冒烟测试。
 
 ## 8. 推送/合并

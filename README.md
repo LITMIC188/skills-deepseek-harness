@@ -1,7 +1,7 @@
 # skills-deepseek-harness
 
-A DSH (DeepSeek Harness) plugin bundle that loads **82 skills** migrated from
-[LITMIC188/skills](https://github.com/LITMIC188/skills) — **57 directly usable** and **25 adapted** for DSH.
+A DSH (DeepSeek Harness) plugin bundle that loads **96 skills** migrated from
+[LITMIC188/skills](https://github.com/LITMIC188/skills) — **58 directly usable** and **38 adapted** for DSH.
 The source repository is never modified; it is the upstream template.
 
 ## Install
@@ -18,28 +18,35 @@ dsh plugin --profile web list
 ```
 
 The bundle self-registers one `skills` provider (`skills-deepseek-harness`, rank 600),
-so all 82 skills appear in the session skill catalog with `modelInvocable` and
+so all 96 skills appear in the session skill catalog with `modelInvocable` and
 `userInvocable` enabled. No MCP server, credentials, or API keys are required to load it.
 
 ## What is inside
 
 | Category | Loaded | Direct | Adapted |
 | --- | ---: | ---: | ---: |
-| ai-workflow | 6 | 5 | 1 |
+| ai-workflow | 7 | 5 | 2 |
 | documents | 5 | 0 | 5 |
 | frontend-ui | 6 | 4 | 2 |
 | matt-pocock | 36 | 31 | 5 |
 | nas-zspace | 9 | 9 | 0 |
-| obsidian | 9 | 6 | 3 |
+| obsidian | 11 | 7 | 4 |
 | ocr | 2 | 0 | 2 |
 | patent | 4 | 2 | 2 |
-| stitch | 5 | 0 | 5 |
-| **total** | **82** | **57** | **25** |
+| stitch | 16 | 0 | 16 |
+| **total** | **96** | **58** | **38** |
 
-24 source skills are deliberately **not** bundled (11 Stitch MCP, 2 MinerU service,
-2 Claude-only routing, 2 obsidian-cli/qmd, 1 Tencent Cloud ops, 1 ZSpace macOS client,
-1 already shipped by DSH, 4 removed at the maintainer's request). The full verdict table, including reasons, is in
-[`docs/MAPPING.md`](docs/MAPPING.md) and in the report that accompanied this push.
+14 skills were added in 0.1.3: `matt-prompt-router`, `obsidian-cli`, `qmd`, and the
+eleven Stitch skills that were previously excluded (`code-to-design`,
+`extract-design-md`, `extract-static-html`, `generate-design`,
+`manage-design-system`, `react-components`, `react-native`, `react-vite-dashboard`,
+`remotion`, `stitch-loop`, `upload-to-stitch`).
+
+10 source skills are deliberately **not** bundled: 3 unusable (Tencent Cloud ops,
+ZSpace macOS client, MinerU service), 6 removed at the maintainer's request
+(`prompt-optimizer`, `drawio`, `shadcn`, `webapp-testing`, `task-relay-planner`,
+`mineru`), and 1 already shipped by DSH (`zspace-nas-agent-toolkit`). The full
+verdict table, including reasons, is in [`docs/MAPPING.md`](docs/MAPPING.md).
 
 ## Layout
 
@@ -70,14 +77,21 @@ There are no npm dependencies. Node.js 20+ is required.
 
 ## Adaptation rules
 
+- For this migration, "direct" means the skill's procedure and dependencies can run on
+  DSH unchanged; only frontmatter metadata was normalized. "Adapted" means the body
+  carries a DSH note, tool-name mapping, dependency/fallback, or a rewritten entry.
 - Claude tool names are mapped to DSH tools (`read`, `write`, `edit`, `bash`,
-  `web_search`, `web_fetch`, `subagent`, `skill`).
-- Skills that depend on a CLI or service carry explicit **dependency** and
-  **fallback** notes at the top of their `SKILL.md`.
-- 14 skills were rewritten around DSH's capabilities and keep the upstream body in
-  `references/upstream-SKILL.md` for audit.
-- Skills that cannot work without hardware, credentials, or a hosted service are not
-  bundled; they are listed in `docs/MAPPING.md` as `不可使用`.
+  `web_search`, `web_fetch`, `subagent`, `skill`). MCP tool names keep the prefix the
+  user's DSH profile actually exposes.
+- `matt-prompt-router` routes to skills that exist in this bundle. Upstream Matt names
+  are mapped explicitly: `write-a-prd` → `to-spec`, `prd-to-plan` →
+  `writing-plans` + `to-tickets`, `ubiquitous-language` → `domain-modeling`.
+- `obsidian-cli` and `qmd` use the Obsidian CLI / QMD CLI installed on the user's
+  machine. `qmd` documents a manual index update because DSH has no session hooks.
+- The eleven Stitch skills require a configured Stitch MCP. They stop and ask for it
+  instead of fabricating a design; the upstream body is preserved for audit.
+- 27 adapted skills keep the upstream body in `references/upstream-SKILL.md`;
+  `obsidian-cli` keeps a copy as well for comparison.
 
 ## License and provenance
 

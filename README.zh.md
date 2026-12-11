@@ -1,7 +1,7 @@
 # skills-deepseek-harness
 
 把 [LITMIC188/skills](https://github.com/LITMIC188/skills) 中可用的技能迁移为 **DSH（DeepSeek Harness）可直接加载的插件包**：
-共 **82 个技能**，其中 **57 个直接可用**、**25 个已适配**。源仓库只读，未做任何修改。
+共 **96 个技能**，其中 **58 个直接可用**、**38 个已适配**。源仓库只读，未做任何修改。
 
 ## 安装
 
@@ -17,25 +17,32 @@ dsh plugin --profile web list
 ```
 
 插件包自带一个 `skills` provider（名称 `skills-deepseek-harness`，rank 600），安装后
-82 个技能会出现在会话技能目录中，默认同时允许模型调用和用户调用。加载本身不需要
+96 个技能会出现在会话技能目录中，默认同时允许模型调用和用户调用。加载本身不需要
 MCP 服务、凭据或 API Key。
 
 ## 内容
 
 | 分类 | 载入 | 直接可用 | 已适配 |
 | --- | ---: | ---: | ---: |
-| ai-workflow | 6 | 5 | 1 |
+| ai-workflow | 7 | 5 | 2 |
 | documents | 5 | 0 | 5 |
 | frontend-ui | 6 | 4 | 2 |
 | matt-pocock | 36 | 31 | 5 |
 | nas-zspace | 9 | 9 | 0 |
-| obsidian | 9 | 6 | 3 |
+| obsidian | 11 | 7 | 4 |
 | ocr | 2 | 0 | 2 |
 | patent | 4 | 2 | 2 |
-| stitch | 5 | 0 | 5 |
-| **合计** | **82** | **57** | **25** |
+| stitch | 16 | 0 | 16 |
+| **合计** | **96** | **58** | **38** |
 
-24 个源技能**不载入**（11 Stitch MCP、2 MinerU、2 Claude 专属路由、2 obsidian-cli/qmd、1 腾讯云运维、1 ZSpace macOS 客户端、1 个 DSH 已预置的同版本技能、4 个按要求移除）。
+0.1.3 新增 14 个技能：`matt-prompt-router`、`obsidian-cli`、`qmd`，以及此前排除的
+11 个 Stitch 技能（`code-to-design`、`extract-design-md`、`extract-static-html`、
+`generate-design`、`manage-design-system`、`react-components`、`react-native`、
+`react-vite-dashboard`、`remotion`、`stitch-loop`、`upload-to-stitch`）。
+
+10 个源技能**不载入**：3 个不可使用（腾讯云运维、ZSpace macOS 客户端、MinerU 服务）、
+6 个按维护者要求移除（`prompt-optimizer`、`drawio`、`shadcn`、`webapp-testing`、
+`task-relay-planner`、`mineru`）、1 个 DSH 已预置（`zspace-nas-agent-toolkit`）。
 完整判定与理由见 [`docs/MAPPING.md`](docs/MAPPING.md)。
 
 ## 结构
@@ -66,11 +73,18 @@ npm run check
 
 ## 适配规则
 
+- 本迁移中「直接可用」指流程与依赖可在 DSH 原样运行，只归一化 frontmatter 元数据；
+  「已适配」指正文带 DSH 说明、工具名映射、依赖/降级，或入口被重写。
 - Claude 工具名映射为 DSH 工具：`read`、`write`、`edit`、`bash`、`web_search`、
-  `web_fetch`、`subagent`、`skill`。
-- 依赖 CLI/服务的技能在 `SKILL.md` 顶部写明**依赖**与**降级**。
-- 14 个技能按 DSH 能力重写，上游正文保留在 `references/upstream-SKILL.md` 供审计。
-- 需要硬件、凭据或托管服务的技能不打包，在 `docs/MAPPING.md` 标为「不可使用」。
+  `web_fetch`、`subagent`、`skill`；MCP 工具名以用户 DSH profile 实际暴露的前缀为准。
+- `matt-prompt-router` 只路由到本插件中真实存在的技能，并显式处理上游名称差异：
+  `write-a-prd` → `to-spec`、`prd-to-plan` → `writing-plans` + `to-tickets`、
+  `ubiquitous-language` → `domain-modeling`。
+- `obsidian-cli` 和 `qmd` 使用用户机器上安装的 Obsidian CLI / QMD CLI；`qmd` 因
+  DSH 没有会话钩子，写明手动执行 `qmd --index <name> update`。
+- 11 个 Stitch 技能依赖已配置的 Stitch MCP；找不到工具时停止并提示配置，不伪造
+  设计稿或上传结果。完整上游正文保留在 `references/upstream-SKILL.md`。
+- 27 个适配技能保留上游正文；`obsidian-cli` 也保留一份副本供对照。
 
 ## 许可与来源
 

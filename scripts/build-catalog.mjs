@@ -12,13 +12,24 @@ const check = process.argv.includes('--check')
 function frontmatter(text) {
   const match = /^---\r?\n([\s\S]*?)\r?\n---/.exec(text)
   if (!match) throw new Error('missing frontmatter')
-  const fields = {}
+  const fields = { metadata: {} }
+  let section = null
   for (const line of match[1].split(/\r?\n/)) {
-    const m = /^([A-Za-z0-9_.-]+):\s*(.*)$/.exec(line)
-    if (!m) continue
-    let value = m[2].trim()
-    if (value.startsWith('"') && value.endsWith('"')) value = JSON.parse(value)
-    fields[m[1]] = value
+    let m = /^([A-Za-z0-9_.-]+):\s*(.*)$/.exec(line)
+    if (m) {
+      section = m[1]
+      let value = m[2].trim()
+      if (value.startsWith('"') && value.endsWith('"')) value = JSON.parse(value)
+      if (section === 'metadata') fields.metadata = {}
+      else fields[section] = value
+      continue
+    }
+    m = /^  ([A-Za-z0-9_.-]+):\s*(.*)$/.exec(line)
+    if (m && section === 'metadata') {
+      let value = m[2].trim()
+      if (value.startsWith('"') && value.endsWith('"')) value = JSON.parse(value)
+      fields.metadata[m[1]] = value
+    }
   }
   return fields
 }
@@ -35,7 +46,7 @@ for (const category of categories) {
     const fm = frontmatter(text)
     if (fm.name !== name) throw new Error(`${file}: frontmatter name ${fm.name} != ${name}`)
     if (!fm.description) throw new Error(`${file}: missing description`)
-    skills.push({ name, category, path: `skills/${category}/${name}`, description: fm.description, verdict: fm.verdict || 'direct' })
+    skills.push({ name, category, path: `skills/${category}/${name}`, description: fm.description, verdict: fm.metadata?.verdict || 'direct' })
   }
 }
 

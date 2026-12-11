@@ -8,12 +8,12 @@
 | 源技能目录 | 目标路径 | 判定 |
 | --- | --- | --- |
 | `ai-workflow/skills/fmea-analysis` | `skills/ai-workflow/fmea-analysis/` | 直接可用 |
-| `ai-workflow/skills/matt-prompt-router` | —（不载入） | 不可使用 |
+| `ai-workflow/skills/matt-prompt-router` | `skills/ai-workflow/matt-prompt-router/` | 需适配 |
 | `ai-workflow/skills/prompt-optimizer` | —（按要求移除） | 已移除 |
 | `ai-workflow/skills/sdlc-requirements-traceability` | `skills/ai-workflow/sdlc-requirements-traceability/` | 需适配 |
 | `ai-workflow/skills/security-audit` | `skills/ai-workflow/security-audit/` | 直接可用 |
 | `ai-workflow/skills/systematic-debugging` | `skills/ai-workflow/systematic-debugging/` | 直接可用 |
-| `ai-workflow/skills/task-relay-planner` | —（不载入） | 不可使用 |
+| `ai-workflow/skills/task-relay-planner` | —（按要求移除） | 已移除 |
 | `ai-workflow/skills/tencent-cloud-server-ops` | —（不载入） | 不可使用 |
 | `ai-workflow/skills/testing-strategy` | `skills/ai-workflow/testing-strategy/` | 直接可用 |
 | `ai-workflow/skills/writing-plans` | `skills/ai-workflow/writing-plans/` | 直接可用 |
@@ -83,36 +83,61 @@
 | `obsidian/skills/json-canvas` | `skills/obsidian/json-canvas/` | 直接可用 |
 | `obsidian/skills/mermaid-visualizer` | `skills/obsidian/mermaid-visualizer/` | 直接可用 |
 | `obsidian/skills/obsidian-bases` | `skills/obsidian/obsidian-bases/` | 直接可用 |
-| `obsidian/skills/obsidian-cli` | —（不载入） | 不可使用 |
+| `obsidian/skills/obsidian-cli` | `skills/obsidian/obsidian-cli/` | 直接可用 |
 | `obsidian/skills/obsidian-markdown` | `skills/obsidian/obsidian-markdown/` | 直接可用 |
 | `obsidian/skills/obsidian-mind` | `skills/obsidian/obsidian-mind/` | 需适配 |
-| `obsidian/skills/qmd` | —（不载入） | 不可使用 |
+| `obsidian/skills/qmd` | `skills/obsidian/qmd/` | 需适配 |
 | `obsidian/skills/tutor-setup` | `skills/obsidian/tutor-setup/` | 需适配 |
 | `obsidian/skills/tutor` | `skills/obsidian/tutor/` | 直接可用 |
 | `ocr/skills/docling` | `skills/ocr/docling/` | 需适配 |
 | `ocr/skills/local-pdf-extraction` | `skills/ocr/local-pdf-extraction/` | 需适配 |
 | `ocr/skills/mineru-document-explorer` | —（不载入） | 不可使用 |
-| `ocr/skills/mineru` | —（不载入） | 不可使用 |
+| `ocr/skills/mineru` | —（按要求移除） | 已移除 |
 | `patent/skills/patent-claims-analyzer` | `skills/patent/patent-claims-analyzer/` | 需适配 |
 | `patent/skills/patent-disclosure-skill` | `skills/patent/patent-disclosure-skill/` | 需适配 |
 | `patent/skills/patent` | `skills/patent/patent/` | 直接可用 |
 | `patent/skills/read-patent-landscape` | `skills/patent/read-patent-landscape/` | 直接可用 |
-| `stitch/skills/code-to-design` | —（不载入） | 不可使用 |
+| `stitch/skills/code-to-design` | `skills/stitch/code-to-design/` | 需适配 |
 | `stitch/skills/design-md` | `skills/stitch/design-md/` | 需适配 |
 | `stitch/skills/enhance-prompt` | `skills/stitch/enhance-prompt/` | 需适配 |
-| `stitch/skills/extract-design-md` | —（不载入） | 不可使用 |
-| `stitch/skills/extract-static-html` | —（不载入） | 不可使用 |
-| `stitch/skills/generate-design` | —（不载入） | 不可使用 |
-| `stitch/skills/manage-design-system` | —（不载入） | 不可使用 |
-| `stitch/skills/react-components` | —（不载入） | 不可使用 |
-| `stitch/skills/react-native` | —（不载入） | 不可使用 |
-| `stitch/skills/react-vite-dashboard` | —（不载入） | 不可使用 |
-| `stitch/skills/remotion` | —（不载入） | 不可使用 |
+| `stitch/skills/extract-design-md` | `skills/stitch/extract-design-md/` | 需适配 |
+| `stitch/skills/extract-static-html` | `skills/stitch/extract-static-html/` | 需适配 |
+| `stitch/skills/generate-design` | `skills/stitch/generate-design/` | 需适配 |
+| `stitch/skills/manage-design-system` | `skills/stitch/manage-design-system/` | 需适配 |
+| `stitch/skills/react-components` | `skills/stitch/react-components/` | 需适配 |
+| `stitch/skills/react-native` | `skills/stitch/react-native/` | 需适配 |
+| `stitch/skills/react-vite-dashboard` | `skills/stitch/react-vite-dashboard/` | 需适配 |
+| `stitch/skills/remotion` | `skills/stitch/remotion/` | 需适配 |
 | `stitch/skills/shadcn-ui` | `skills/stitch/shadcn-ui/` | 需适配 |
 | `stitch/skills/site-md` | `skills/stitch/site-md/` | 需适配 |
-| `stitch/skills/stitch-loop` | —（不载入） | 不可使用 |
+| `stitch/skills/stitch-loop` | `skills/stitch/stitch-loop/` | 需适配 |
 | `stitch/skills/taste-design` | `skills/stitch/taste-design/` | 需适配 |
-| `stitch/skills/upload-to-stitch` | —（不载入） | 不可使用 |
+| `stitch/skills/upload-to-stitch` | `skills/stitch/upload-to-stitch/` | 需适配 |
+
+## 本轮新增/变更（0.1.3）
+
+新增 14 个技能，均保持上游 `skills/<分类>/<技能>/` 目录形态，frontmatter 改为 DSH
+键，并在 `metadata` 中记录源路径：
+
+| 源技能 | 目标技能 | 处理 |
+| --- | --- | --- |
+| `ai-workflow/skills/matt-prompt-router` | `skills/ai-workflow/matt-prompt-router/` | 按维护者给的路由逻辑重写；映射到本插件真实技能名 |
+| `obsidian/skills/obsidian-cli` | `skills/obsidian/obsidian-cli/` | 直接可用；frontmatter 归一化，正文保留 |
+| `obsidian/skills/qmd` | `skills/obsidian/qmd/` | 适配；补 DSH 无 hooks、索引名推导与 CLI/MCP 降级 |
+| `stitch/skills/code-to-design` | `skills/stitch/code-to-design/` | 适配；去 `stitch::` 前缀，补 Stitch MCP 依赖说明 |
+| `stitch/skills/extract-design-md` | `skills/stitch/extract-design-md/` | 同上 |
+| `stitch/skills/extract-static-html` | `skills/stitch/extract-static-html/` | 同上 |
+| `stitch/skills/generate-design` | `skills/stitch/generate-design/` | 同上 |
+| `stitch/skills/manage-design-system` | `skills/stitch/manage-design-system/` | 同上 |
+| `stitch/skills/react-components` | `skills/stitch/react-components/` | 同上 |
+| `stitch/skills/react-native` | `skills/stitch/react-native/` | 同上 |
+| `stitch/skills/react-vite-dashboard` | `skills/stitch/react-vite-dashboard/` | 同上 |
+| `stitch/skills/remotion` | `skills/stitch/remotion/` | 同上 |
+| `stitch/skills/stitch-loop` | `skills/stitch/stitch-loop/` | 同上 |
+| `stitch/skills/upload-to-stitch` | `skills/stitch/upload-to-stitch/` | 同上；API key 说明改为 DSH 环境变量 |
+
+Stitch 源 frontmatter 的 `name` 带 `stitch::` 前缀；目标目录名与 `name` 统一去掉前缀，
+正文中的 `stitch::` 也移除，避免 DSH 技能目录出现非法/不一致名称。
 
 ## 目标仓库基础设施
 

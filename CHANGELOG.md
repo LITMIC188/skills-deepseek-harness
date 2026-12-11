@@ -1,5 +1,20 @@
 # Changelog
 
+## 0.1.3 — 2026-12-11
+
+- Add `matt-prompt-router`, rewritten around the maintainer-provided routing logic and
+  mapped to skills that actually exist in this bundle.
+- Add `obsidian-cli` (direct; tested with the installed Obsidian CLI) and `qmd`
+  (adapted; manual index update because DSH has no session hooks).
+- Bundle the eleven Stitch MCP skills that were previously excluded: `code-to-design`,
+  `extract-design-md`, `extract-static-html`, `generate-design`,
+  `manage-design-system`, `react-components`, `react-native`, `react-vite-dashboard`,
+  `remotion`, `stitch-loop`, `upload-to-stitch`. They stop and ask for a Stitch MCP
+  instead of fabricating output.
+- Remove `task-relay-planner` and `mineru` at the maintainer's request.
+- The bundle now loads 96 skills (58 direct, 38 adapted); 3 source skills remain
+  unusable and 1 is already shipped by DSH.
+
 ## 0.1.2 — 2026-12-11
 
 - Remove `prompt-optimizer`, `drawio`, `shadcn`, and `webapp-testing` at the

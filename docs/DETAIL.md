@@ -3,7 +3,7 @@
 ## 1. Why a bundle instead of a directory of skills
 
 DSH profiles load plugins through `cordis.patch.yml`. A bundle package can register a
-`skills` provider at runtime, so the 82 skills are versioned, installed and
+`skills` provider at runtime, so the 96 skills are versioned, installed and
 removed together, and the skill paths stay stable inside the package. This mirrors the
 source repository's `plugins.json` idea while fitting DSH's loader.
 
@@ -36,19 +36,26 @@ peer resolution step.
 
 ## 4. Adaptation policy
 
-- **Direct (57)**: body untouched; only frontmatter normalization.
-- **Adapted (25)**: a DSH adaptation note at the top; Claude tool names replaced;
-  dependency/fallback documented. 14 of them were rewritten around DSH and keep the
-  upstream body in `references/upstream-SKILL.md` (sdlc traceability,
-  ask-matt, chief-of-staff, setup-matt-pocock-skills, setup-pre-commit,
-  setup-ts-deep-modules, obsidian-mind, tutor-setup, patent-claims-analyzer,
-  patent-disclosure-skill, design-md, enhance-prompt, site-md, taste-design).
-- **Unusable (19)**: not copied. Reasons: Stitch MCP (11), MinerU service (2),
-  Claude-only routing (2), obsidian-cli/qmd CLI (2), Tencent Cloud production ops (1),
-  ZSpace macOS desktop client (1). One more usable skill (zspace-nas-agent-toolkit)
-  is not re-bundled because DSH already ships it.
-- **Removed by request (4)**: `prompt-optimizer`, `drawio`, `shadcn`, and
-  `webapp-testing` were removed from the bundle at the maintainer's request.
+- **Direct (58)**: body untouched; only frontmatter normalization. `obsidian-cli` is
+  direct because the Obsidian CLI runs unchanged, but it keeps a copy of the upstream
+  body for comparison.
+- **Adapted (38)**: a DSH adaptation note at the top; Claude tool names replaced;
+  dependency/fallback documented. 27 of them were rewritten around DSH and keep the
+  upstream body in `references/upstream-SKILL.md`; the exact list is in
+  `docs/MAPPING.md`.
+- **Unusable (3)**: not copied. `tencent-cloud-server-ops` needs production
+  credentials; `zspace-nas` needs the macOS ZSpace desktop client; and
+  `mineru-document-explorer` needs the hosted MinerU service. One more usable skill
+  (`zspace-nas-agent-toolkit`) is not re-bundled because DSH already ships it.
+- **Removed by request (6)**: `prompt-optimizer`, `drawio`, `shadcn`,
+  `webapp-testing`, `task-relay-planner`, and `mineru` were removed at the
+  maintainer's request. The rows stay in `docs/MAPPING.md` as `已移除`.
+- **Stitch (11, newly bundled)**: the eleven Stitch MCP skills now ship as adapted
+  skills. They require a Stitch MCP configured by the user; without it they stop and
+  ask for it rather than fabricating output.
+- **Obsidian CLI / QMD (newly bundled)**: `obsidian-cli` is direct (tested with the
+  installed `obsidian` CLI); `qmd` is adapted because DSH has no session hooks and the
+  index name may need to be derived from the user's vault.
 
 ## 5. Dependency matrix (adapted skills)
 
@@ -64,6 +71,9 @@ peer resolution step.
 | defuddle | Node/npx | `web_fetch` |
 | docling | docling CLI/uvx + model download | local-pdf-extraction |
 | local-pdf-extraction | pdftotext/PyMuPDF | DSH PDF/office reader |
+| obsidian-cli | running Obsidian + `obsidian` CLI | report the missing CLI |
+| qmd | `qmd` CLI 1.x or qmd MCP | CLI with manual `update`; grep/read |
+| 11 Stitch skills | Stitch MCP (V1 or V2) | stop and ask the user to configure it |
 
 ## 6. Security and side effects
 
@@ -78,7 +88,7 @@ peer resolution step.
 
 `npm run check` = catalog freshness + structural validation + provider contract test.
 `node scripts/mock-provider.mjs` uses a fake `ctx.skills` and exercises `list`/`get` for
-all 82 skills. A real install can be smoke-tested with a temporary `DSH_HOME`.
+all 96 skills. A real install can be smoke-tested with a temporary `DSH_HOME`.
 
 ## 8. Push / merge
 

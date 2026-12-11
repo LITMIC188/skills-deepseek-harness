@@ -37,6 +37,8 @@ for (const entry of catalog.skills) {
   if (!/^  category: "?/m.test(match[1])) bad(entry.name + ': metadata.category missing')
   if (!/^  verdict: "?/m.test(match[1])) bad(entry.name + ': metadata.verdict missing')
   if (!/^  source_path: "?/m.test(match[1])) bad(entry.name + ': metadata.source_path missing')
+  const verdict = /^  verdict: "?([^"\n]+)/m.exec(match[1])?.[1]
+  if (verdict && entry.verdict !== verdict) bad(`${entry.name}: catalog verdict ${entry.verdict} != metadata verdict ${verdict}`)
 }
 
 const dirs = []
@@ -50,7 +52,7 @@ const extra = dirs.filter((d) => !catalog.skills.some((s) => `${s.category}/${s.
 if (extra.length) bad('directories absent from catalog: ' + extra.join(', '))
 else ok('every skill directory is catalogued')
 
-if (catalog.skills.length !== 82) bad(`expected 82 skills, found ${catalog.skills.length}`)
+if (catalog.skills.length !== 96) bad(`expected 96 skills, found ${catalog.skills.length}`)
 else ok(`skill count ${catalog.skills.length}`)
 
 if (errors.length) {

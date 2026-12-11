@@ -1,8 +1,8 @@
 {
   "name": "skills-deepseek-harness",
-  "version": "0.1.2",
+  "version": "0.1.3",
   "private": false,
-  "description": "82 DSH-loadable skills migrated from LITMIC188/skills (57 direct, 25 adapted).",
+  "description": "96 DSH-loadable skills migrated from LITMIC188/skills (58 direct, 38 adapted).",
   "type": "module",
   "main": "index.js",
   "exports": {
