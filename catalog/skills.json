@@ -10,13 +10,6 @@
       "verdict": "direct"
     },
     {
-      "name": "prompt-optimizer",
-      "category": "ai-workflow",
-      "path": "skills/ai-workflow/prompt-optimizer",
-      "description": "Diagnose a draft prompt, fill missing context, and rewrite it for DSH using only available DSH skills and tools; advisory only, never executes the task. Use when the user asks to optimize, improve, or rewrite a prompt.",
-      "verdict": "direct"
-    },
-    {
       "name": "sdlc-requirements-traceability",
       "category": "ai-workflow",
       "path": "skills/ai-workflow/sdlc-requirements-traceability",
@@ -56,13 +49,6 @@
       "category": "documents",
       "path": "skills/documents/docx",
       "description": "Use this skill whenever the user wants to create, read, edit, or manipulate Word documents (.docx files) or Word templates (.dotx files). Triggers include: any mention of 'Word doc', 'word document', '.docx', '.dotx', or requests to produce professional documents with formatting like tables of contents, headings, page numbers, or letterheads. Also use when extracting or reorganizing content from .docx or .dotx files, inserting or replacing images in documents, performing find-and-replace in Word files, working with tracked changes or comments, or converting content into a polished Word document. If the user asks for a 'report', 'memo', 'letter', 'template', or similar deliverable as a Word or .docx file, use this skill. Do NOT use for PDFs, spreadsheets, Google Docs, or general coding tasks unrelated to document generation.",
-      "verdict": "direct"
-    },
-    {
-      "name": "drawio",
-      "category": "documents",
-      "path": "skills/documents/drawio",
-      "description": "Create, edit, replicate, import, and export draw.io diagrams with an offline YAML-first workflow: architecture, network topologies, flowcharts, UML/ER, org charts, Mermaid/CSV conversion, existing .drawio bundles, style presets, themes, and non-publication formula diagrams. For publication figures (paper, thesis, IEEE, camera-ready) use drawio-academic-skills instead.",
       "verdict": "direct"
     },
     {
@@ -122,13 +108,6 @@
       "verdict": "direct"
     },
     {
-      "name": "shadcn",
-      "category": "frontend-ui",
-      "path": "skills/frontend-ui/shadcn",
-      "description": "Manages shadcn components and projects — adding, searching, fixing, debugging, styling, and composing UI, including chat interfaces. Provides project context, component docs, and usage examples. Applies when working with shadcn/ui, component registries, presets, --preset codes, or any project with a components.json file. Also triggers for \"shadcn init\", \"create an app with --preset\", or \"switch to --preset\".",
-      "verdict": "direct"
-    },
-    {
       "name": "ui-ux-pro-max",
       "category": "frontend-ui",
       "path": "skills/frontend-ui/ui-ux-pro-max",
@@ -140,13 +119,6 @@
       "category": "frontend-ui",
       "path": "skills/frontend-ui/unslop",
       "description": "Turns vibecoded, AI-looking UI into a designed interface with its own character. Finds a direction from the product itself, then fixes spacing, color, icons, copy, type, layout, details, visuals and motion in that order, and can generate a real hero visual with an image tool when one is available. Use when the user asks to unslop, polish, clean up or redesign a screen so it stops looking AI-generated, or when a UI shows the usual tells like purple gradients, glows, gradient text, emoji labels, \"New ✨\" badges, glossy blobs, uppercase tracked labels, pulsing elements or uneven spacing. Works on React, Tailwind, HTML and CSS, for dashboards, apps and landing pages.",
-      "verdict": "direct"
-    },
-    {
-      "name": "webapp-testing",
-      "category": "frontend-ui",
-      "path": "skills/frontend-ui/webapp-testing",
-      "description": "Toolkit for interacting with and testing local web applications using Playwright. Supports verifying frontend functionality, debugging UI behavior, capturing browser screenshots, and viewing browser logs.",
       "verdict": "direct"
     },
     {

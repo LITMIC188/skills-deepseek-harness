@@ -3,7 +3,7 @@
 ## 1. Why a bundle instead of a directory of skills
 
 DSH profiles load plugins through `cordis.patch.yml`. A bundle package can register a
-`skills` provider at runtime, so the 86 skills are versioned, installed and
+`skills` provider at runtime, so the 82 skills are versioned, installed and
 removed together, and the skill paths stay stable inside the package. This mirrors the
 source repository's `plugins.json` idea while fitting DSH's loader.
 
@@ -37,9 +37,9 @@ peer resolution step.
 ## 4. Adaptation policy
 
 - **Direct (57)**: body untouched; only frontmatter normalization.
-- **Adapted (29)**: a DSH adaptation note at the top; Claude tool names replaced;
-  dependency/fallback documented. 15 of them were rewritten around DSH and keep the
-  upstream body in `references/upstream-SKILL.md` (prompt-optimizer, sdlc traceability,
+- **Adapted (25)**: a DSH adaptation note at the top; Claude tool names replaced;
+  dependency/fallback documented. 14 of them were rewritten around DSH and keep the
+  upstream body in `references/upstream-SKILL.md` (sdlc traceability,
   ask-matt, chief-of-staff, setup-matt-pocock-skills, setup-pre-commit,
   setup-ts-deep-modules, obsidian-mind, tutor-setup, patent-claims-analyzer,
   patent-disclosure-skill, design-md, enhance-prompt, site-md, taste-design).
@@ -47,20 +47,20 @@ peer resolution step.
   Claude-only routing (2), obsidian-cli/qmd CLI (2), Tencent Cloud production ops (1),
   ZSpace macOS desktop client (1). One more usable skill (zspace-nas-agent-toolkit)
   is not re-bundled because DSH already ships it.
+- **Removed by request (4)**: `prompt-optimizer`, `drawio`, `shadcn`, and
+  `webapp-testing` were removed from the bundle at the maintainer's request.
 
 ## 5. Dependency matrix (adapted skills)
 
 | Skill | Needs | Fallback |
 | --- | --- | --- |
 | docx / xlsx | DSH office tools; python-docx/openpyxl/soffice | Python path or static check |
-| drawio | Node 18+ | drawio XML only |
 | knap | `knap` CLI | Markdown template |
 | mindmap-zh | Node + render.mjs | Markmap Markdown |
 | paper-analysis | Python + requests/pdfplumber/pptx/tts | skip audio/PPT |
 | modern-web-guidance | Node 20 + network/npx | built-in knowledge |
-| shadcn / shadcn-ui | Node 20 + shadcn CLI/registry | code-level edits only |
+| shadcn-ui | Node 20 + shadcn CLI/registry | code-level edits only |
 | unslop | optional Puppeteer | read user screenshots |
-| webapp-testing | Playwright + browsers | manual test plan |
 | defuddle | Node/npx | `web_fetch` |
 | docling | docling CLI/uvx + model download | local-pdf-extraction |
 | local-pdf-extraction | pdftotext/PyMuPDF | DSH PDF/office reader |
@@ -78,7 +78,7 @@ peer resolution step.
 
 `npm run check` = catalog freshness + structural validation + provider contract test.
 `node scripts/mock-provider.mjs` uses a fake `ctx.skills` and exercises `list`/`get` for
-all 86 skills. A real install can be smoke-tested with a temporary `DSH_HOME`.
+all 82 skills. A real install can be smoke-tested with a temporary `DSH_HOME`.
 
 ## 8. Push / merge
 

@@ -3,7 +3,7 @@
 ## 1. 为什么做成 bundle
 
 DSH 通过 profile 的 `cordis.patch.yml` 加载插件。bundle 可以在运行时向 `ctx.skills`
-注册 provider，使 86 个技能作为同一个版本化单元安装/卸载，技能路径在包内保持稳定。
+注册 provider，使 82 个技能作为同一个版本化单元安装/卸载，技能路径在包内保持稳定。
 这对应源仓库 `plugins.json` 的组织方式，同时符合 DSH 的加载器契约。
 
 ## 2. 加载链路
@@ -32,26 +32,26 @@ DSH 通过 profile 的 `cordis.patch.yml` 加载插件。bundle 可以在运行�
 ## 4. 适配策略
 
 - **直接可用（57）**：正文不动，只归一化 frontmatter。
-- **需适配（29）**：顶部加 DSH 适配说明，替换 Claude 工具名，写明依赖与降级；其中 15 个
+- **需适配（25）**：顶部加 DSH 适配说明，替换 Claude 工具名，写明依赖与降级；其中 14 个
   按 DSH 能力重写，上游正文保留在 `references/upstream-SKILL.md`。
 - **不可使用（19）**：不复制。原因：Stitch MCP（11）、MinerU 服务（2）、
   Claude 专属路由（2）、obsidian-cli/qmd（2）、腾讯云生产运维（1）、
   ZSpace macOS 桌面客户端（1）。另有 1 个可用技能（zspace-nas-agent-toolkit）
   因 DSH 已预置同版本而不重复打包。
+- **按要求移除（4）**：`prompt-optimizer`、`drawio`、`shadcn`、`webapp-testing`
+  已按维护者要求从插件包移除。
 
 ## 5. 依赖矩阵（适配技能）
 
 | 技能 | 依赖 | 降级 |
 | --- | --- | --- |
 | docx / xlsx | DSH office 工具；python-docx/openpyxl/soffice | Python 流程或静态检查 |
-| drawio | Node 18+ | 只输出 drawio XML |
 | knap | `knap` CLI | Markdown 模板 |
 | mindmap-zh | Node + render.mjs | Markmap Markdown |
 | paper-analysis | Python + requests/pdfplumber/pptx/tts | 跳过音频/PPT |
 | modern-web-guidance | Node 20 + 网络/npx | 内置知识 |
-| shadcn / shadcn-ui | Node 20 + shadcn CLI/registry | 只改代码 |
+| shadcn-ui | Node 20 + shadcn CLI/registry | 只改代码 |
 | unslop | 可选 Puppeteer | 读用户截图 |
-| webapp-testing | Playwright + 浏览器 | 人工测试计划 |
 | defuddle | Node/npx | `web_fetch` |
 | docling | docling CLI/uvx + 模型下载 | local-pdf-extraction |
 | local-pdf-extraction | pdftotext/PyMuPDF | DSH PDF/office 读取 |
@@ -66,7 +66,7 @@ DSH 通过 profile 的 `cordis.patch.yml` 加载插件。bundle 可以在运行�
 ## 7. 校验
 
 `npm run check` = catalog 一致性 + 结构校验 + provider 契约测试。
-`node scripts/mock-provider.mjs` 用假的 `ctx.skills` 对全部 86 个技能跑 `list`/`get`。
+`node scripts/mock-provider.mjs` 用假的 `ctx.skills` 对全部 82 个技能跑 `list`/`get`。
 真实安装可用临时 `DSH_HOME` 做冒烟测试。
 
 ## 8. 推送/合并

@@ -2,13 +2,14 @@
 
 源仓库：<https://github.com/LITMIC188/skills>（只读模板）。目标插件：`skills-deepseek-harness`。
 判定：**直接可用** = 正文与依赖均可在 DSH 直接执行；**需适配** = 已改写宿主概念、工具名、依赖/降级；
-**不可使用** = 缺硬件/凭据/托管服务或 Claude 专属路由，不载入。
+**不可使用** = 缺硬件/凭据/托管服务或 Claude 专属路由，不载入；
+**已移除** = 原本可适配，但按维护者要求从目标插件中删除。
 
 | 源技能目录 | 目标路径 | 判定 |
 | --- | --- | --- |
 | `ai-workflow/skills/fmea-analysis` | `skills/ai-workflow/fmea-analysis/` | 直接可用 |
 | `ai-workflow/skills/matt-prompt-router` | —（不载入） | 不可使用 |
-| `ai-workflow/skills/prompt-optimizer` | `skills/ai-workflow/prompt-optimizer/` | 需适配 |
+| `ai-workflow/skills/prompt-optimizer` | —（按要求移除） | 已移除 |
 | `ai-workflow/skills/sdlc-requirements-traceability` | `skills/ai-workflow/sdlc-requirements-traceability/` | 需适配 |
 | `ai-workflow/skills/security-audit` | `skills/ai-workflow/security-audit/` | 直接可用 |
 | `ai-workflow/skills/systematic-debugging` | `skills/ai-workflow/systematic-debugging/` | 直接可用 |
@@ -17,7 +18,7 @@
 | `ai-workflow/skills/testing-strategy` | `skills/ai-workflow/testing-strategy/` | 直接可用 |
 | `ai-workflow/skills/writing-plans` | `skills/ai-workflow/writing-plans/` | 直接可用 |
 | `documents/skills/docx` | `skills/documents/docx/` | 需适配 |
-| `documents/skills/drawio` | `skills/documents/drawio/` | 需适配 |
+| `documents/skills/drawio` | —（按要求移除） | 已移除 |
 | `documents/skills/knap` | `skills/documents/knap/` | 需适配 |
 | `documents/skills/mindmap-zh` | `skills/documents/mindmap-zh/` | 需适配 |
 | `documents/skills/paper-analysis-assistant` | `skills/documents/paper-analysis-assistant/` | 需适配 |
@@ -26,10 +27,10 @@
 | `frontend-ui/skills/frontend-design` | `skills/frontend-ui/frontend-design/` | 直接可用 |
 | `frontend-ui/skills/modern-web-guidance` | `skills/frontend-ui/modern-web-guidance/` | 需适配 |
 | `frontend-ui/skills/react-best-practices` | `skills/frontend-ui/react-best-practices/` | 直接可用 |
-| `frontend-ui/skills/shadcn` | `skills/frontend-ui/shadcn/` | 需适配 |
+| `frontend-ui/skills/shadcn` | —（按要求移除） | 已移除 |
 | `frontend-ui/skills/ui-ux-pro-max` | `skills/frontend-ui/ui-ux-pro-max/` | 直接可用 |
 | `frontend-ui/skills/unslop` | `skills/frontend-ui/unslop/` | 需适配 |
-| `frontend-ui/skills/webapp-testing` | `skills/frontend-ui/webapp-testing/` | 需适配 |
+| `frontend-ui/skills/webapp-testing` | —（按要求移除） | 已移除 |
 | `matt-pocock/skills/ask-matt` | `skills/matt-pocock/ask-matt/` | 需适配 |
 | `matt-pocock/skills/chief-of-staff` | `skills/matt-pocock/chief-of-staff/` | 需适配 |
 | `matt-pocock/skills/code-review` | `skills/matt-pocock/code-review/` | 直接可用 |

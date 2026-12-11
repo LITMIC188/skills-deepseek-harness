@@ -1,7 +1,7 @@
 # skills-deepseek-harness
 
-A DSH (DeepSeek Harness) plugin bundle that loads **86 skills** migrated from
-[LITMIC188/skills](https://github.com/LITMIC188/skills) — **57 directly usable** and **29 adapted** for DSH.
+A DSH (DeepSeek Harness) plugin bundle that loads **82 skills** migrated from
+[LITMIC188/skills](https://github.com/LITMIC188/skills) — **57 directly usable** and **25 adapted** for DSH.
 The source repository is never modified; it is the upstream template.
 
 ## Install
@@ -18,27 +18,27 @@ dsh plugin --profile web list
 ```
 
 The bundle self-registers one `skills` provider (`skills-deepseek-harness`, rank 600),
-so all 86 skills appear in the session skill catalog with `modelInvocable` and
+so all 82 skills appear in the session skill catalog with `modelInvocable` and
 `userInvocable` enabled. No MCP server, credentials, or API keys are required to load it.
 
 ## What is inside
 
 | Category | Loaded | Direct | Adapted |
 | --- | ---: | ---: | ---: |
-| ai-workflow | 7 | 5 | 2 |
-| documents | 6 | 0 | 6 |
-| frontend-ui | 8 | 4 | 4 |
+| ai-workflow | 6 | 5 | 1 |
+| documents | 5 | 0 | 5 |
+| frontend-ui | 6 | 4 | 2 |
 | matt-pocock | 36 | 31 | 5 |
 | nas-zspace | 9 | 9 | 0 |
 | obsidian | 9 | 6 | 3 |
 | ocr | 2 | 0 | 2 |
 | patent | 4 | 2 | 2 |
 | stitch | 5 | 0 | 5 |
-| **total** | **86** | **57** | **29** |
+| **total** | **82** | **57** | **25** |
 
-20 source skills are deliberately **not** bundled (11 Stitch MCP, 2 MinerU service,
+24 source skills are deliberately **not** bundled (11 Stitch MCP, 2 MinerU service,
 2 Claude-only routing, 2 obsidian-cli/qmd, 1 Tencent Cloud ops, 1 ZSpace macOS client,
-1 already shipped by DSH). The full verdict table, including reasons, is in
+1 already shipped by DSH, 4 removed at the maintainer's request). The full verdict table, including reasons, is in
 [`docs/MAPPING.md`](docs/MAPPING.md) and in the report that accompanied this push.
 
 ## Layout
@@ -74,7 +74,7 @@ There are no npm dependencies. Node.js 20+ is required.
   `web_search`, `web_fetch`, `subagent`, `skill`).
 - Skills that depend on a CLI or service carry explicit **dependency** and
   **fallback** notes at the top of their `SKILL.md`.
-- 15 skills were rewritten around DSH's capabilities and keep the upstream body in
+- 14 skills were rewritten around DSH's capabilities and keep the upstream body in
   `references/upstream-SKILL.md` for audit.
 - Skills that cannot work without hardware, credentials, or a hosted service are not
   bundled; they are listed in `docs/MAPPING.md` as `不可使用`.

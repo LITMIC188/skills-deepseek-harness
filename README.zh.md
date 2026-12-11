@@ -1,7 +1,7 @@
 # skills-deepseek-harness
 
 把 [LITMIC188/skills](https://github.com/LITMIC188/skills) 中可用的技能迁移为 **DSH（DeepSeek Harness）可直接加载的插件包**：
-共 **86 个技能**，其中 **57 个直接可用**、**29 个已适配**。源仓库只读，未做任何修改。
+共 **82 个技能**，其中 **57 个直接可用**、**25 个已适配**。源仓库只读，未做任何修改。
 
 ## 安装
 
@@ -17,25 +17,25 @@ dsh plugin --profile web list
 ```
 
 插件包自带一个 `skills` provider（名称 `skills-deepseek-harness`，rank 600），安装后
-86 个技能会出现在会话技能目录中，默认同时允许模型调用和用户调用。加载本身不需要
+82 个技能会出现在会话技能目录中，默认同时允许模型调用和用户调用。加载本身不需要
 MCP 服务、凭据或 API Key。
 
 ## 内容
 
 | 分类 | 载入 | 直接可用 | 已适配 |
 | --- | ---: | ---: | ---: |
-| ai-workflow | 7 | 5 | 2 |
-| documents | 6 | 0 | 6 |
-| frontend-ui | 8 | 4 | 4 |
+| ai-workflow | 6 | 5 | 1 |
+| documents | 5 | 0 | 5 |
+| frontend-ui | 6 | 4 | 2 |
 | matt-pocock | 36 | 31 | 5 |
 | nas-zspace | 9 | 9 | 0 |
 | obsidian | 9 | 6 | 3 |
 | ocr | 2 | 0 | 2 |
 | patent | 4 | 2 | 2 |
 | stitch | 5 | 0 | 5 |
-| **合计** | **86** | **57** | **29** |
+| **合计** | **82** | **57** | **25** |
 
-20 个源技能**不载入**（11 Stitch MCP、2 MinerU、2 Claude 专属路由、2 obsidian-cli/qmd、1 腾讯云运维、1 ZSpace macOS 客户端、1 个 DSH 已预置的同版本技能）。
+24 个源技能**不载入**（11 Stitch MCP、2 MinerU、2 Claude 专属路由、2 obsidian-cli/qmd、1 腾讯云运维、1 ZSpace macOS 客户端、1 个 DSH 已预置的同版本技能、4 个按要求移除）。
 完整判定与理由见 [`docs/MAPPING.md`](docs/MAPPING.md)。
 
 ## 结构
@@ -69,7 +69,7 @@ npm run check
 - Claude 工具名映射为 DSH 工具：`read`、`write`、`edit`、`bash`、`web_search`、
   `web_fetch`、`subagent`、`skill`。
 - 依赖 CLI/服务的技能在 `SKILL.md` 顶部写明**依赖**与**降级**。
-- 15 个技能按 DSH 能力重写，上游正文保留在 `references/upstream-SKILL.md` 供审计。
+- 14 个技能按 DSH 能力重写，上游正文保留在 `references/upstream-SKILL.md` 供审计。
 - 需要硬件、凭据或托管服务的技能不打包，在 `docs/MAPPING.md` 标为「不可使用」。
 
 ## 许可与来源

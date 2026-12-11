@@ -5,13 +5,13 @@ not publish a root `LICENSE`; most skill directories also do not carry one. Wher
 upstream skill ships `LICENSE`, `LICENSE.txt`, or `NOTICE`, the file is copied
 unchanged next to `SKILL.md`.
 
-## Upstream skills included (86)
+## Upstream skills included (82)
 
-- ai-workflow (7): fmea-analysis, security-audit, systematic-debugging,
-  testing-strategy, writing-plans, prompt-optimizer, sdlc-requirements-traceability
-- documents (6): docx, drawio, knap, mindmap-zh, paper-analysis-assistant, xlsx
-- frontend-ui (8): anatomy, frontend-design, react-best-practices, ui-ux-pro-max,
-  modern-web-guidance, shadcn, unslop, webapp-testing
+- ai-workflow (6): fmea-analysis, security-audit, systematic-debugging,
+  testing-strategy, writing-plans, sdlc-requirements-traceability
+- documents (5): docx, knap, mindmap-zh, paper-analysis-assistant, xlsx
+- frontend-ui (6): anatomy, frontend-design, react-best-practices, ui-ux-pro-max,
+  modern-web-guidance, unslop
 - matt-pocock (36): all skills in the category (see `docs/MAPPING.md`)
 - nas-zspace (9): backup-auditor, dedup-finder, download-cleaner, file-sorter,
   music-organizer, nas-report, photo-organizer, portfolio-organizer, work-organizer
@@ -27,6 +27,9 @@ unchanged next to `SKILL.md`.
 Not distributed here because they require hardware, credentials, a hosted service, or
 Claude-only routing. `zspace-nas-agent-toolkit` is usable but already shipped by DSH,
 so it is not re-bundled. See `docs/MAPPING.md` for per-skill reasons.
+
+Four further usable skills were removed at the maintainer's request and are not
+distributed here: `prompt-optimizer`, `drawio`, `shadcn`, `webapp-testing`.
 
 ## Notes
 

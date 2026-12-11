@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.1.2 — 2026-12-11
+
+- Remove `prompt-optimizer`, `drawio`, `shadcn`, and `webapp-testing` at the
+  maintainer's request. The bundle now loads 82 skills (57 direct, 25 adapted).
+- Keep all four rows in `docs/MAPPING.md` as `已移除` for auditability.
+
 ## 0.1.1 — 2026-12-11
 
 - Add nine NAS file-organization skills (pure-stdlib, read-only scanners) → 86 bundled skills.
