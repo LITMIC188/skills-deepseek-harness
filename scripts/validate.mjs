@@ -50,7 +50,7 @@ const extra = dirs.filter((d) => !catalog.skills.some((s) => `${s.category}/${s.
 if (extra.length) bad('directories absent from catalog: ' + extra.join(', '))
 else ok('every skill directory is catalogued')
 
-if (catalog.skills.length !== 77) bad(`expected 77 skills, found ${catalog.skills.length}`)
+if (catalog.skills.length !== 86) bad(`expected 86 skills, found ${catalog.skills.length}`)
 else ok(`skill count ${catalog.skills.length}`)
 
 if (errors.length) {

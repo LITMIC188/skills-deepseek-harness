@@ -3,7 +3,7 @@
 ## 1. Why a bundle instead of a directory of skills
 
 DSH profiles load plugins through `cordis.patch.yml`. A bundle package can register a
-`skills` provider at runtime, so the 77 skills are versioned, installed and
+`skills` provider at runtime, so the 86 skills are versioned, installed and
 removed together, and the skill paths stay stable inside the package. This mirrors the
 source repository's `plugins.json` idea while fitting DSH's loader.
 
@@ -36,16 +36,17 @@ peer resolution step.
 
 ## 4. Adaptation policy
 
-- **Direct (48)**: body untouched; only frontmatter normalization.
+- **Direct (57)**: body untouched; only frontmatter normalization.
 - **Adapted (29)**: a DSH adaptation note at the top; Claude tool names replaced;
   dependency/fallback documented. 15 of them were rewritten around DSH and keep the
   upstream body in `references/upstream-SKILL.md` (prompt-optimizer, sdlc traceability,
   ask-matt, chief-of-staff, setup-matt-pocock-skills, setup-pre-commit,
   setup-ts-deep-modules, obsidian-mind, tutor-setup, patent-claims-analyzer,
   patent-disclosure-skill, design-md, enhance-prompt, site-md, taste-design).
-- **Unusable (29)**: not copied. Reasons: ZSpace NAS CLI/credentials (11), Stitch MCP
-  (11), MinerU service (2), Claude-only routing (2), obsidian-cli/qmd CLI (2),
-  Tencent Cloud production ops (1).
+- **Unusable (19)**: not copied. Reasons: Stitch MCP (11), MinerU service (2),
+  Claude-only routing (2), obsidian-cli/qmd CLI (2), Tencent Cloud production ops (1),
+  ZSpace macOS desktop client (1). One more usable skill (zspace-nas-agent-toolkit)
+  is not re-bundled because DSH already ships it.
 
 ## 5. Dependency matrix (adapted skills)
 
@@ -77,7 +78,7 @@ peer resolution step.
 
 `npm run check` = catalog freshness + structural validation + provider contract test.
 `node scripts/mock-provider.mjs` uses a fake `ctx.skills` and exercises `list`/`get` for
-all 77 skills. A real install can be smoke-tested with a temporary `DSH_HOME`.
+all 86 skills. A real install can be smoke-tested with a temporary `DSH_HOME`.
 
 ## 8. Push / merge
 

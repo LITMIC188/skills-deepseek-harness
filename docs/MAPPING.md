@@ -66,16 +66,16 @@
 | `matt-pocock/skills/writing-for-agents` | `skills/matt-pocock/writing-for-agents/` | 直接可用 |
 | `matt-pocock/skills/writing-fragments` | `skills/matt-pocock/writing-fragments/` | 直接可用 |
 | `matt-pocock/skills/writing-shape` | `skills/matt-pocock/writing-shape/` | 直接可用 |
-| `nas-zspace/skills/backup-auditor` | —（不载入） | 不可使用 |
-| `nas-zspace/skills/dedup-finder` | —（不载入） | 不可使用 |
-| `nas-zspace/skills/download-cleaner` | —（不载入） | 不可使用 |
-| `nas-zspace/skills/file-sorter` | —（不载入） | 不可使用 |
-| `nas-zspace/skills/music-organizer` | —（不载入） | 不可使用 |
-| `nas-zspace/skills/nas-report` | —（不载入） | 不可使用 |
-| `nas-zspace/skills/photo-organizer` | —（不载入） | 不可使用 |
-| `nas-zspace/skills/portfolio-organizer` | —（不载入） | 不可使用 |
-| `nas-zspace/skills/work-organizer` | —（不载入） | 不可使用 |
-| `nas-zspace/skills/zspace-nas-agent-toolkit` | —（不载入） | 不可使用 |
+| `nas-zspace/skills/backup-auditor` | `skills/nas-zspace/backup-auditor/` | 直接可用 |
+| `nas-zspace/skills/dedup-finder` | `skills/nas-zspace/dedup-finder/` | 直接可用 |
+| `nas-zspace/skills/download-cleaner` | `skills/nas-zspace/download-cleaner/` | 直接可用 |
+| `nas-zspace/skills/file-sorter` | `skills/nas-zspace/file-sorter/` | 直接可用 |
+| `nas-zspace/skills/music-organizer` | `skills/nas-zspace/music-organizer/` | 直接可用 |
+| `nas-zspace/skills/nas-report` | `skills/nas-zspace/nas-report/` | 直接可用 |
+| `nas-zspace/skills/photo-organizer` | `skills/nas-zspace/photo-organizer/` | 直接可用 |
+| `nas-zspace/skills/portfolio-organizer` | `skills/nas-zspace/portfolio-organizer/` | 直接可用 |
+| `nas-zspace/skills/work-organizer` | `skills/nas-zspace/work-organizer/` | 直接可用 |
+| `nas-zspace/skills/zspace-nas-agent-toolkit` | —（不重复打包；DSH 已预置） | 直接可用 |
 | `nas-zspace/skills/zspace-nas` | —（不载入） | 不可使用 |
 | `obsidian/skills/defuddle` | `skills/obsidian/defuddle/` | 需适配 |
 | `obsidian/skills/excalidraw-diagram` | `skills/obsidian/excalidraw-diagram/` | 直接可用 |

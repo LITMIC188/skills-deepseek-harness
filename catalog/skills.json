@@ -402,6 +402,69 @@
       "verdict": "direct"
     },
     {
+      "name": "backup-auditor",
+      "category": "nas-zspace",
+      "path": "skills/nas-zspace/backup-auditor",
+      "description": "Audit backup freshness and coverage on locally mounted NAS paths: find stale, single-version, empty or orphan backups and propose rotation/coverage fixes. Use when the user asks whether backups are healthy or which old backups can be rotated.",
+      "verdict": "direct"
+    },
+    {
+      "name": "dedup-finder",
+      "category": "nas-zspace",
+      "path": "skills/nas-zspace/dedup-finder",
+      "description": "Find duplicate files on locally mounted NAS paths by content hash and propose a dedup/archive plan without deleting anything. Use when the user asks about duplicate files, wasted space, or deduplication.",
+      "verdict": "direct"
+    },
+    {
+      "name": "download-cleaner",
+      "category": "nas-zspace",
+      "path": "skills/nas-zspace/download-cleaner",
+      "description": "Triage a download directory: classify finished downloads, installers, archives and leftovers, then propose a cleanup plan. Use when the user asks to clean up Downloads or sort out downloaded files.",
+      "verdict": "direct"
+    },
+    {
+      "name": "file-sorter",
+      "category": "nas-zspace",
+      "path": "skills/nas-zspace/file-sorter",
+      "description": "Scan a messy directory on a locally mounted NAS path, classify files by extension, and compute old-to-new archive paths for a user-approved move plan. Use when the user wants files sorted by type.",
+      "verdict": "direct"
+    },
+    {
+      "name": "music-organizer",
+      "category": "nas-zspace",
+      "path": "skills/nas-zspace/music-organizer",
+      "description": "Scan a local or mounted music library and propose an Artist/Album (or user-chosen) folder layout, with a dry-run plan before any move. Use when the user asks to organize music files.",
+      "verdict": "direct"
+    },
+    {
+      "name": "nas-report",
+      "category": "nas-zspace",
+      "path": "skills/nas-zspace/nas-report",
+      "description": "Build a read-only storage profile of locally mounted NAS paths: space usage, top directories, file-type mix and cleanup opportunities. Use when the user asks what is taking up space on the NAS.",
+      "verdict": "direct"
+    },
+    {
+      "name": "photo-organizer",
+      "category": "nas-zspace",
+      "path": "skills/nas-zspace/photo-organizer",
+      "description": "Scan a photo directory on a locally mounted NAS path and propose a date/album-based layout, with a dry-run plan before any move. Use when the user asks to organize photos by date or event.",
+      "verdict": "direct"
+    },
+    {
+      "name": "portfolio-organizer",
+      "category": "nas-zspace",
+      "path": "skills/nas-zspace/portfolio-organizer",
+      "description": "Audit a portfolio/workspace directory against a project structure and propose a reorganization plan. Use when the user wants portfolio or project folders normalized.",
+      "verdict": "direct"
+    },
+    {
+      "name": "work-organizer",
+      "category": "nas-zspace",
+      "path": "skills/nas-zspace/work-organizer",
+      "description": "Audit office documents on a locally mounted path and propose a year/project layout, flagging mixed versions and misplaced files. Use when the user asks to organize work documents.",
+      "verdict": "direct"
+    },
+    {
       "name": "defuddle",
       "category": "obsidian",
       "path": "skills/obsidian/defuddle",

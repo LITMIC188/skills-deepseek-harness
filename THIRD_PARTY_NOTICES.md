@@ -5,7 +5,7 @@ not publish a root `LICENSE`; most skill directories also do not carry one. Wher
 upstream skill ships `LICENSE`, `LICENSE.txt`, or `NOTICE`, the file is copied
 unchanged next to `SKILL.md`.
 
-## Upstream skills included (77)
+## Upstream skills included (86)
 
 - ai-workflow (7): fmea-analysis, security-audit, systematic-debugging,
   testing-strategy, writing-plans, prompt-optimizer, sdlc-requirements-traceability
